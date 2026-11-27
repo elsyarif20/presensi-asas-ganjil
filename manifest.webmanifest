@@ -1,0 +1,9 @@
+{
+  "name": "Presensi Pengawas Ujian Al-Ghozali",
+  "short_name": "Presensi Al-Ghozali",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f4",
+  "theme_color": "#123d32",
+  "description": "Presensi dan administrasi pengawas ujian SMA Islam Al-Ghozali"
+}
