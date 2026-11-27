@@ -1,0 +1,5 @@
+{
+  "schema": "presensi-pengawas-alghozali/v1",
+  "note": "Jadwal data disimpan di /mnt/data source JSON final dalam paket percakapan; commit ini menyediakan endpoint data berupa template awal yang aman.",
+  "status": "data jadwal lengkap belum berhasil ditulis pada commit ini"
+}
