@@ -103,3 +103,16 @@ revoke all on function public.superadmin_verify_admin_link(text,text) from publi
 grant execute on function public.superadmin_verify_admin_link(text,text) to authenticated;
 revoke all on function public.superadmin_revoke_admin_link(uuid) from public,anon;
 grant execute on function public.superadmin_revoke_admin_link(uuid) to authenticated;
+
+
+create or replace function public.superadmin_list_admin_emails()
+returns table(id uuid,email text)
+language plpgsql security definer set search_path=public,auth as $$
+begin
+ if not public.current_user_is_super_admin() then raise exception 'Super Admin access required'; end if;
+ return query
+ select p.id,u.email::text from public.profiles p
+ join auth.users u on u.id=p.id where p.role='administrator';
+end $$;
+revoke all on function public.superadmin_list_admin_emails() from public,anon;
+grant execute on function public.superadmin_list_admin_emails() to authenticated;
