@@ -291,9 +291,20 @@ document.addEventListener('submit',async e=>{
    if(!data?.user){showLoginError('Autentikasi tidak mengembalikan data pengguna. Silakan coba lagi.');return;}
    cloudUser=data.user;
    $('#cloudMsg').style.color='var(--muted)';
-   $('#cloudMsg').textContent='Login berhasil. Memuat profil dan data admin…';
-   try{await cloudLoad();}
-   catch(err){showLoginError('Login berhasil, tetapi dashboard gagal dimuat: '+(err?.message||String(err))+' | Periksa profil administrator dan tabel Supabase.');}
+   $('#cloudMsg').textContent='Memverifikasi hak akses…';
+   try{
+    const {data:profile,error:profileError}=await sb.from('profiles').select('role').eq('id',cloudUser.id).single();
+    if(profileError)throw profileError;
+    if(profile.role==='administrator'){
+      if(!window.__adminAccessToken)throw new Error('Admin wajib masuk melalui tautan khusus dan PIN dari Super Admin.');
+      const pin=form.querySelector('[name="admin_pin"]')?.value||'';
+      const {error:pinError}=await sb.rpc('superadmin_verify_admin_link',{p_token:window.__adminAccessToken,p_pin:pin});
+      if(pinError)throw pinError;
+      history.replaceState({},'',location.pathname);window.__adminAccessToken=null;
+    }else if(profile.role!=='super_admin'){throw new Error('Akun ini tidak memiliki peran administrator.');}
+    await cloudLoad();
+   }catch(err){await sb.auth.signOut();cloudUser=null;showLoginError('Akses ditolak: '+(err?.message||String(err)));}
+
   }catch(err){showLoginError('Terjadi kesalahan saat login: '+(err?.message||String(err)));}
   finally{if(button){button.disabled=false;button.textContent='Masuk sebagai Admin';}}
   return;
@@ -307,7 +318,7 @@ $('#replacementRows').addEventListener('click',async e=>{let id=e.target.dataset
 $('#cloudRefresh').onclick=async()=>{try{await cloudLoad()}catch(e){alert(e.message)}};
 $('#cloudLogout').onclick=async()=>{await sb.auth.signOut();cloudUser=null;cloudProfile=null;$('#cloudPanel').classList.add('hidden');$('#cloudGate').classList.remove('hidden')};
 openSupervisorLink();
-sb.auth.getSession().then(async({data})=>{if(data.session){cloudUser=data.session.user;try{await cloudLoad()}catch(e){$('#cloudMsg').textContent=e.message}}});
+sb.auth.getSession().then(async({data})=>{if(data.session){cloudUser=data.session.user;try{const {data:p,error}=await sb.from('profiles').select('role').eq('id',cloudUser.id).single();if(error)throw error;if(p.role==='administrator'&&!window.__adminAccessToken){await sb.auth.signOut();cloudUser=null;return;}await cloudLoad()}catch(e){$('#cloudMsg').textContent=e.message}}});
 setInterval(()=>{if(cloudUser&&cloudProfile)renderCloud()},15000);
 
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
