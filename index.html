@@ -26,7 +26,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}@media(m
 <!-- Cloud attendance workflow -->
 <section id="cloudGate" style="max-width:760px;margin:24px auto;padding:18px">
  <div class="card"><h2 id="entryTitle">Akses Presensi Pengawas</h2><p id="entryHelp" class="muted">Admin masuk menggunakan akun administrator. Pengawas hanya dapat masuk melalui tautan harian dari admin.</p>
- <form id="cloudLogin"><label>Email admin</label><input name="email" type="email" required autocomplete="username"><label>Password admin</label><input name="password" type="password" required autocomplete="current-password"><div class="actions"><button class="primary">Masuk sebagai Admin</button></div></form>
+ <button type="button" class="primary" id="superGoogleLogin" style="width:100%;margin-bottom:12px">Masuk Super Admin dengan Google</button><form id="cloudLogin"><label>Email admin</label><input name="email" type="email" required autocomplete="username"><label>Password admin</label><input name="password" type="password" required autocomplete="current-password"><div class="actions"><button class="primary">Masuk sebagai Admin</button></div></form>
  <div id="linkEntry" class="hidden"><p class="notice">Tautan tugas terdeteksi. Tekan tombol di bawah untuk membuka presensi tanpa PIN atau akun pengawas.</p><button class="primary" id="openDailyLink">Buka Presensi Saya</button></div>
  <p id="cloudMsg" class="muted"></p></div>
 </section>
@@ -35,6 +35,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}@media(m
  <div class="grid"><div><div class="muted">Jadwal hari ini</div><div class="stat" id="cToday">0</div></div><div><div class="muted">Sudah presensi</div><div class="stat" id="cDone">0</div></div><div><div class="muted">Pengganti menunggu</div><div class="stat" id="cPending">0</div></div></div></div>
  <div class="card"><h2>Jadwal dan konfirmasi kehadiran</h2><p class="muted">Daftar nama dan jenjang mengikuti jadwal resmi. Form dibuka otomatis 5 menit sebelum sesi dan ditutup 5 menit setelah sesi berakhir.</p><div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Jenjang</th><th>Ruang/Kelas</th><th>Sesi</th><th>Pengawas utama</th><th>Jam</th><th>Presensi / Pengganti</th></tr></thead><tbody id="cloudScheduleRows"></tbody></table></div></div>
  <div id="adminCloud" class="hidden">
+  <div class="card hidden" id="superAdminTools"><h2>Panel Super Admin</h2><p class="muted">Buat akun Admin melalui undangan email dan terbitkan tautan khusus dengan PIN 6 digit.</p>
+   <form id="createAdminForm"><div class="row"><div><label>Nama Admin</label><input name="full_name" required></div><div><label>Email Admin</label><input name="email" type="email" required></div><div><label>PIN akses (6 digit)</label><input name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></div><div><label>Berlaku sampai</label><input name="expires_at" type="datetime-local" required></div></div><div class="actions"><button class="primary">Buat Admin & Link PIN</button></div></form>
+   <div id="adminCreatedResult"></div><div class="tablewrap"><table><thead><tr><th>Nama Admin</th><th>Email</th><th>Status</th></tr></thead><tbody id="managedAdminRows"></tbody></table></div>
+  </div>
   <div class="card"><h2>Link Presensi Harian Pengawas</h2><p class="muted">Pilih penugasan dan batas kedaluwarsa. Sistem membuat tautan unik tanpa PIN; tautan hanya berlaku untuk satu penugasan dan dapat dicabut.</p><div class="row"><div><label>Penugasan</label><select id="linkSchedule"></select></div><div><label>Berlaku sampai (WIB)</label><input id="linkExpiry" type="datetime-local"></div></div><div class="actions"><button class="primary" id="createDailyLink">Buat Link Harian</button></div><div id="newDailyLink"></div><div class="tablewrap"><table><thead><tr><th>Pengawas</th><th>Tanggal</th><th>Ruang</th><th>Sesi</th><th>Kedaluwarsa</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="dailyLinkRows"></tbody></table></div></div>
   <div class="card"><h2>Pengaturan jam sesi dan fee</h2><p class="muted">Tarif dihitung per jam berdasarkan durasi sesi. Pengaturan berlaku untuk semua jadwal dengan nomor sesi yang sama.</p>
    <form id="sessionSettings"><div class="row"><div><label>Sesi</label><select name="session"><option>I</option><option>II</option><option>III</option></select></div><div><label>Jam mulai</label><input name="start_time" type="time" required></div><div><label>Jam selesai</label><input name="end_time" type="time" required></div><div><label>Fee per jam (Rp)</label><input name="fee_per_hour" type="number" min="0" step="500" required></div></div><div class="actions"><button class="primary">Simpan pengaturan sesi</button></div></form>
@@ -177,12 +181,12 @@ async function cloudLoad(){
  ]);
  if(p.error)throw p.error;if(s.error)throw s.error;if(a.error)throw a.error;if(t.error)throw t.error;
  cloudProfile=p.data;cloudSchedules=s.data||[];cloudAttendance=a.data||[];cloudSettings=t.data||[];
- if(cloudProfile.role!=='administrator'){await sb.auth.signOut();cloudUser=null;throw new Error('Akses ditolak. Hanya administrator yang dapat login. Pengawas gunakan link harian.');}
+ if(!['administrator','super_admin'].includes(cloudProfile.role)){await sb.auth.signOut();cloudUser=null;throw new Error('Akses ditolak. Akun ini bukan Admin atau Super Admin.');}
  if(!cloudSchedules.length && cloudProfile.role==='administrator'){await seedCloudSchedules();return cloudLoad();}
  $('#cloudGate').classList.add('hidden');$('#legacyMain').classList.add('hidden');$('#cloudPanel').classList.remove('hidden');
- $('#cloudWelcome').textContent='Halo, '+cloudProfile.full_name;
- $('#cloudRole').textContent=cloudProfile.role==='administrator'?'Administrator':'Pengawas';
- $('#adminCloud').classList.toggle('hidden',cloudProfile.role!=='administrator');
+ $('#cloudWelcome').textContent=(cloudProfile.role==='super_admin'?'Super Admin · ':'Halo, ')+cloudProfile.full_name;
+ $('#cloudRole').textContent=cloudProfile.role==='super_admin'?'Akses tertinggi sistem':cloudProfile.role==='administrator'?'Administrator':'Pengawas';
+ $('#adminCloud').classList.toggle('hidden',!['administrator','super_admin'].includes(cloudProfile.role));\n $('#superAdminTools').classList.toggle('hidden',cloudProfile.role!=='super_admin');\n $('#cloudLogin').classList.toggle('hidden',true);
  renderCloud();
 }
 function renderCloud(){
@@ -219,7 +223,33 @@ async function renderDailyLinks(){
  if(error)throw error;
  $('#dailyLinkRows').innerHTML=(data||[]).map(l=>{const sc=cloudSchedules.find(x=>x.id===l.schedule_id);return '<tr><td>'+esc(sc?.supervisor_name||'-')+'</td><td>'+esc(sc?.exam_date||'-')+'</td><td>'+esc(sc?.room||'-')+'</td><td>'+esc(sc?.session||'-')+'</td><td>'+esc(new Date(l.expires_at).toLocaleString('id-ID'))+'</td><td>'+(l.revoked_at?'Dicabut':new Date(l.expires_at)<new Date()?'Kedaluwarsa':'Aktif')+'</td><td>'+(l.revoked_at?'—':'<button data-revoke-link="'+l.id+'">Cabut</button>')+'</td></tr>'}).join('')||'<tr><td colspan="7">Belum ada link harian.</td></tr>';
 }
-$('#createDailyLink').onclick=async()=>{
+
+$('#superGoogleLogin').onclick=async()=>{
+ const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}});
+ if(error)$('#cloudMsg').textContent='Gagal membuka Google Login: '+error.message;
+};
+$('#createAdminForm').onsubmit=async e=>{
+ e.preventDefault();
+ if(cloudProfile?.role!=='super_admin'){alert('Hanya Super Admin.');return;}
+ const d=Object.fromEntries(new FormData(e.target));
+ const {data,error}=await sb.functions.invoke('superadmin-create-admin',{body:d});
+ if(error||data?.error){alert('Gagal membuat Admin: '+(data?.error||error.message));return;}
+ const link=new URL(location.href);link.search='';link.searchParams.set('admin_access',data.token);
+ $('#adminCreatedResult').innerHTML='<p class="notice">Undangan email dikirim ke '+esc(data.email)+'. Bagikan tautan khusus dan PIN secara terpisah.</p><label>Link Admin</label><input readonly id="generatedAdminLink"><div class="actions"><button type="button" id="copyAdminLink">Salin Link</button></div>';
+ $('#generatedAdminLink').value=link.toString();
+ $('#copyAdminLink').onclick=()=>navigator.clipboard.writeText(link.toString());
+ e.target.reset();
+ await renderManagedAdmins();
+};
+async function renderManagedAdmins(){
+ if(cloudProfile?.role!=='super_admin')return;
+ const {data,error}=await sb.from('profiles').select('full_name,id,is_active').eq('role','administrator').order('full_name');
+ if(error){$('#managedAdminRows').innerHTML='<tr><td colspan="3">'+esc(error.message)+'</td></tr>';return;}
+ const ids=(data||[]).map(x=>x.id);
+ const {data:users}=await sb.rpc('superadmin_list_admin_emails');
+ $('#managedAdminRows').innerHTML=(data||[]).map(x=>'<tr><td>'+esc(x.full_name)+'</td><td>'+esc((users||[]).find(u=>u.id===x.id)?.email||'Undangan dikirim')+'</td><td>'+(x.is_active?'Aktif':'Nonaktif')+'</td></tr>').join('')||'<tr><td colspan="3">Belum ada Admin.</td></tr>';
+}
+\n$('#createDailyLink').onclick=async()=>{
  const scheduleId=$('#linkSchedule').value, expiry=$('#linkExpiry').value;
  if(!scheduleId||!expiry){alert('Pilih penugasan dan waktu kedaluwarsa.');return;}
  const {data,error}=await sb.rpc('admin_create_supervisor_link',{p_schedule_id:scheduleId,p_expires_at:new Date(expiry).toISOString()});
@@ -231,7 +261,7 @@ $('#createDailyLink').onclick=async()=>{
 };
 $('#dailyLinkRows').addEventListener('click',async e=>{const id=e.target.dataset.revokeLink;if(!id)return;const {error}=await sb.rpc('admin_revoke_supervisor_link',{p_link_id:id});if(error){alert(error.message);return;}await renderDailyLinks();});
 async function openSupervisorLink(){
- const token=new URLSearchParams(location.search).get('access');if(!token)return;
+ const adminToken=new URLSearchParams(location.search).get('admin_access');\n if(adminToken){$('#cloudLogin').classList.remove('hidden');$('#superGoogleLogin').classList.add('hidden');$('#entryTitle').textContent='Akses Admin';$('#entryHelp').textContent='Masuk menggunakan email dan password dari undangan, lalu masukkan PIN tautan.';$('#cloudLogin').insertAdjacentHTML('beforeend','<label>PIN tautan Admin</label><input name="admin_pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>');window.__adminAccessToken=adminToken;}\n const token=new URLSearchParams(location.search).get('access');if(!token)return;
  $('#cloudLogin').classList.add('hidden');$('#entryTitle').textContent='Presensi Pengawas';$('#entryHelp').textContent='Akses khusus untuk penugasan Anda. Tidak memerlukan PIN atau akun.';
  $('#linkEntry').classList.remove('hidden');
  $('#openDailyLink').onclick=async()=>{
