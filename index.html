@@ -186,7 +186,8 @@ async function cloudLoad(){
  $('#cloudGate').classList.add('hidden');$('#legacyMain').classList.add('hidden');$('#cloudPanel').classList.remove('hidden');
  $('#cloudWelcome').textContent=(cloudProfile.role==='super_admin'?'Super Admin · ':'Halo, ')+cloudProfile.full_name;
  $('#cloudRole').textContent=cloudProfile.role==='super_admin'?'Akses tertinggi sistem':cloudProfile.role==='administrator'?'Administrator':'Pengawas';
- $('#adminCloud').classList.toggle('hidden',!['administrator','super_admin'].includes(cloudProfile.role));\n $('#superAdminTools').classList.toggle('hidden',cloudProfile.role!=='super_admin');\n $('#cloudLogin').classList.toggle('hidden',true);
+ $('#adminCloud').classList.toggle('hidden',!['administrator','super_admin'].includes(cloudProfile.role));
+ $('#superAdminTools').classList.toggle('hidden',cloudProfile.role!=='super_admin');\n $('#cloudLogin').classList.toggle('hidden',true);
  renderCloud();
 }
 function renderCloud(){
