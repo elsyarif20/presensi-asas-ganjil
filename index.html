@@ -324,7 +324,7 @@ $('#replacementRows').addEventListener('click',async e=>{let id=e.target.dataset
 $('#cloudRefresh').onclick=async()=>{try{await cloudLoad()}catch(e){alert(e.message)}};
 $('#cloudLogout').onclick=async()=>{await sb.auth.signOut();cloudUser=null;cloudProfile=null;$('#cloudPanel').classList.add('hidden');$('#cloudGate').classList.remove('hidden')};
 openSupervisorLink();
-sb.auth.getSession().then(async({data})=>{if(data.session){cloudUser=data.session.user;try{if(cloudUser.email?.toLowerCase()==='liyazsyarifuddin@gmail.com'){const {error:bootError}=await sb.rpc('ensure_current_super_admin_profile');if(bootError)throw bootError;}const {data:p,error}=await sb.from('profiles').select('role').eq('id',cloudUser.id).single();if(error)throw error;if(p.role==='administrator'&&!window.__adminAccessToken){await sb.auth.signOut();cloudUser=null;return;}await cloudLoad()}catch(e){$('#cloudMsg').textContent=e.message}}});
+sb.auth.getSession().then(async({data})=>{if(data.session){cloudUser=data.session.user;try{if(cloudUser.email?.toLowerCase()==='liyazsyarifuddin@gmail.com'){const {error:bootError}=await sb.rpc('ensure_current_super_admin_profile');if(bootError)throw bootError;}const {data:p,error}=await sb.from('profiles').select('role').eq('id',cloudUser.id).single();if(error)throw error;if(p.role==='administrator'){await sb.auth.signOut();cloudUser=null;return;}await cloudLoad()}catch(e){$('#cloudMsg').textContent=e.message}}});
 setInterval(()=>{if(cloudUser&&cloudProfile)renderCloud()},15000);
 
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
