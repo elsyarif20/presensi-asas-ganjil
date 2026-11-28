@@ -116,3 +116,25 @@ begin
 end $$;
 revoke all on function public.superadmin_list_admin_emails() from public,anon;
 grant execute on function public.superadmin_list_admin_emails() to authenticated;
+
+-- Allow Super Admin to use existing administrator-only schedule-link operations.
+create or replace function public.admin_create_supervisor_link(p_schedule_id uuid,p_expires_at timestamptz)
+returns text language plpgsql security definer set search_path=public,extensions as $$
+declare v_token text;
+begin
+ if not public.current_user_is_admin() then raise exception 'Administrator access required'; end if;
+ if p_expires_at <= now() or p_expires_at > now()+interval '2 days' then raise exception 'Expiry must be within the next 48 hours'; end if;
+ if not exists(select 1 from public.exam_schedules where id=p_schedule_id) then raise exception 'Schedule not found'; end if;
+ v_token:=encode(gen_random_bytes(32),'hex');
+ insert into public.supervisor_access_links(schedule_id,token_hash,created_by,expires_at)
+ values(p_schedule_id,encode(digest(v_token,'sha256'),'hex'),auth.uid(),p_expires_at);
+ return v_token;
+end $$;
+
+create or replace function public.admin_revoke_supervisor_link(p_link_id uuid)
+returns boolean language plpgsql security definer set search_path=public as $$
+begin
+ if not public.current_user_is_admin() then raise exception 'Administrator access required'; end if;
+ update public.supervisor_access_links set revoked_at=now() where id=p_link_id and revoked_at is null;
+ return found;
+end $$;
