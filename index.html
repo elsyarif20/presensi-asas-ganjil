@@ -191,7 +191,7 @@ async function cloudLoad(){
  $('#cloudLogin').classList.toggle('hidden',true);
  renderCloud();
 }
-function renderCloud(){
+async function renderCloud(){
  const isAdmin=['administrator','super_admin'].includes(cloudProfile.role),today=todayJakarta();
  const visible=cloudSchedules.filter(s=>isAdmin||s.supervisor_name.toLowerCase()===cloudProfile.full_name.toLowerCase());
  $('#cToday').textContent=visible.filter(s=>s.exam_date===today).length;
