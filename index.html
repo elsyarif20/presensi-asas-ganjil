@@ -23,7 +23,26 @@ th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;font-size
 footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}@media(max-width:600px){header{padding:20px 16px}.card{padding:14px}}
 </style></head><body>
 <header><small>PANITIA ASESMEN SUMATIF • SMA ISLAM AL-GHOZALI</small><h1>Presensi Pengawas Ujian</h1><p>Pondok Modern Al-Ghozali · Tahun Pelajaran 2026–2027</p></header>
-<main>
+<!-- Cloud attendance workflow -->
+<section id="cloudGate" style="max-width:760px;margin:24px auto;padding:18px">
+ <div class="card"><h2>Masuk Presensi Pengawas</h2><p class="muted">Gunakan akun yang telah dibuat panitia. Hak akses ditentukan oleh administrator.</p>
+ <form id="cloudLogin"><label>Email</label><input name="email" type="email" required autocomplete="username"><label>Password</label><input name="password" type="password" required autocomplete="current-password"><div class="actions"><button class="primary">Masuk</button></div></form>
+ <p id="cloudMsg" class="muted"></p></div>
+</section>
+<section id="cloudPanel" class="hidden" style="max-width:1180px;margin:20px auto;padding:0 16px">
+ <div class="card"><div class="row" style="align-items:center"><div><h2 id="cloudWelcome">Presensi Pengawas</h2><p id="cloudRole" class="muted"></p></div><div class="actions"><button id="cloudRefresh">Muat ulang</button><button id="cloudLogout">Keluar</button></div></div>
+ <div class="grid"><div><div class="muted">Jadwal hari ini</div><div class="stat" id="cToday">0</div></div><div><div class="muted">Sudah presensi</div><div class="stat" id="cDone">0</div></div><div><div class="muted">Pengganti menunggu</div><div class="stat" id="cPending">0</div></div></div></div>
+ <div class="card"><h2>Jadwal dan konfirmasi kehadiran</h2><p class="muted">Daftar nama dan jenjang mengikuti jadwal resmi. Form dibuka otomatis 5 menit sebelum sesi dan ditutup 5 menit setelah sesi berakhir.</p><div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Jenjang</th><th>Ruang/Kelas</th><th>Sesi</th><th>Pengawas utama</th><th>Jam</th><th>Presensi / Pengganti</th></tr></thead><tbody id="cloudScheduleRows"></tbody></table></div></div>
+ <div id="adminCloud" class="hidden">
+  <div class="card"><h2>Pengaturan jam sesi dan fee</h2><p class="muted">Tarif dihitung per jam berdasarkan durasi sesi. Pengaturan berlaku untuk semua jadwal dengan nomor sesi yang sama.</p>
+   <form id="sessionSettings"><div class="row"><div><label>Sesi</label><select name="session"><option>I</option><option>II</option><option>III</option></select></div><div><label>Jam mulai</label><input name="start_time" type="time" required></div><div><label>Jam selesai</label><input name="end_time" type="time" required></div><div><label>Fee per jam (Rp)</label><input name="fee_per_hour" type="number" min="0" step="500" required></div></div><div class="actions"><button class="primary">Simpan pengaturan sesi</button></div></form>
+   <div id="settingsRows"></div>
+  </div>
+  <div class="card"><h2>Persetujuan pengawas pengganti</h2><div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Ruang</th><th>Sesi</th><th>Pengawas utama</th><th>Pengganti diajukan</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="replacementRows"></tbody></table></div></div>
+  <div class="card"><h2>Rekap jam tugas dan honor</h2><div class="tablewrap"><table><thead><tr><th>Pengawas</th><th>Jumlah sesi</th><th>Total jam</th><th>Estimasi honor</th></tr></thead><tbody id="feeRows"></tbody></table></div></div>
+ </div>
+</section>
+<main id="legacyMain" class="hidden">
 <nav class="tabs" id="tabs"><button class="active" data-tab="dashboard">Dashboard</button><button data-tab="presensi">Presensi</button><button data-tab="jadwal">Jadwal</button><button data-tab="berita">Berita Acara</button><button data-tab="tata">Tata Tertib</button><button data-tab="data">Data & Ekspor</button></nav>
 <section id="dashboard"><div class="grid">
 <div class="card"><div class="muted">Total catatan</div><div class="stat" id="sTotal">0</div></div>
@@ -58,6 +77,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}@media(m
 <section id="tata" class="hidden"><div class="card"><h2>Checklist tata tertib pengawas</h2><p class="muted">20 ketentuan sesuai dokumen Tata Tertib Pengawas Ujian (ASAS).</p><div id="rules"></div><div class="actions"><button class="primary" id="saveRules">Simpan checklist</button><button id="clearRules">Reset checklist</button></div></div></section>
 <section id="data" class="hidden"><div class="card"><h2>Ekspor dan pencadangan data</h2><p>Ekspor presensi, jadwal, dan berita acara ke CSV. Backup seluruh data menjadi JSON.</p><div class="actions"><button class="primary" id="csvAttendance">Ekspor Presensi CSV</button><button id="csvSchedule">Ekspor Jadwal CSV</button><button id="csvMinutes">Ekspor Berita Acara CSV</button><button id="backup">Unduh Backup JSON</button></div><label>Impor backup JSON</label><input id="restore" type="file" accept="application/json"><div class="actions"><button id="clearAll">Hapus seluruh data lokal</button></div></div></section>
 </main><footer>Presensi Pengawas Ujian · SMA Islam Al-Ghozali · 2026–2027</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=s=>document.querySelector(s),read=k=>JSON.parse(localStorage.getItem('pa_'+k)||'[]'),write=(k,v)=>localStorage.setItem('pa_'+k,JSON.stringify(v)),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -127,5 +147,79 @@ $('#csvAttendance').onclick=()=>csv('attendance');$('#csvSchedule').onclick=()=>
 $('#backup').onclick=()=>{let d={attendance:read('attendance'),schedule:read('schedule'),minutes:read('minutes'),rules:read('rules')},u=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='backup-presensi-al-ghozali.json';a.click();URL.revokeObjectURL(u)};
 $('#restore').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());['attendance','schedule','minutes','rules'].forEach(k=>Array.isArray(d[k])&&write(k,d[k]));render();alert('Backup diimpor.')}catch{alert('File backup tidak valid.')}};
 $('#clearAll').onclick=()=>{if(confirm('Hapus semua data lokal?')){['attendance','schedule','minutes','rules'].forEach(k=>localStorage.removeItem('pa_'+k));render()}};render();
+
+/* Supabase-backed attendance and administration */
+const SB_URL='https://wwqsmkeixhgwemxydpta.supabase.co';
+const SB_KEY='sb_publishable_g1ZqOiOc1djj6m9gGDIz2w_Nl2CgI__';
+const sb=window.supabase.createClient(SB_URL,SB_KEY);
+let cloudUser=null, cloudProfile=null, cloudSchedules=[], cloudAttendance=[], cloudSettings=[];
+const rupiah=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n||0));
+const todayJakarta=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const nowJakarta=()=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
+const mins=t=>{if(!t)return null;let [h,m]=String(t).slice(0,5).split(':').map(Number);return h*60+m};
+const openWindow=s=>{let set=cloudSettings.find(x=>x.session===s.session);if(!set)return false;let n=mins(nowJakarta()),a=mins(set.start_time)-5,b=mins(set.end_time)+5;return n>=a&&n<=b};
+async function seedCloudSchedules(){
+ const {count,error}=await sb.from('exam_schedules').select('id',{count:'exact',head:true});
+ if(error)throw error;if(count>0)return;
+ const rows=[];
+ SCHEDULE_DB.tmmia.penugasan.filter(x=>x.nama_pengawas).forEach(x=>rows.push({level:x.unit,exam_date:x.tanggal,day_name:x.hari,room:x.ruang,session:x.sesi,supervisor_name:x.nama_pengawas,source_type:'TMMIA'}));
+ SCHEDULE_DB.mapel_unggulan_full_day.penugasan.forEach(x=>rows.push({level:'Full Day',exam_date:x.tanggal,day_name:x.hari,room:x.kelas_ruang,session:x.sesi,supervisor_name:x.nama_pengawas,source_type:'Mapel Unggulan'}));
+ for(let i=0;i<rows.length;i+=100){const {error:e}=await sb.from('exam_schedules').insert(rows.slice(i,i+100));if(e)throw e;}
+}
+async function cloudLoad(){
+ const [p,s,a,t]=await Promise.all([
+  sb.from('profiles').select('*').eq('id',cloudUser.id).single(),
+  sb.from('exam_schedules').select('*').order('exam_date').order('session'),
+  sb.from('attendance').select('*'),
+  sb.from('exam_session_settings').select('*').order('session')
+ ]);
+ if(p.error)throw p.error;if(s.error)throw s.error;if(a.error)throw a.error;if(t.error)throw t.error;
+ cloudProfile=p.data;cloudSchedules=s.data||[];cloudAttendance=a.data||[];cloudSettings=t.data||[];
+ if(!cloudSchedules.length && cloudProfile.role==='administrator'){await seedCloudSchedules();return cloudLoad();}
+ $('#cloudGate').classList.add('hidden');$('#legacyMain').classList.add('hidden');$('#cloudPanel').classList.remove('hidden');
+ $('#cloudWelcome').textContent='Halo, '+cloudProfile.full_name;
+ $('#cloudRole').textContent=cloudProfile.role==='administrator'?'Administrator':'Pengawas';
+ $('#adminCloud').classList.toggle('hidden',cloudProfile.role!=='administrator');
+ renderCloud();
+}
+function renderCloud(){
+ const isAdmin=cloudProfile.role==='administrator',today=todayJakarta();
+ const visible=cloudSchedules.filter(s=>isAdmin||s.supervisor_name.toLowerCase()===cloudProfile.full_name.toLowerCase());
+ $('#cToday').textContent=visible.filter(s=>s.exam_date===today).length;
+ $('#cDone').textContent=cloudAttendance.filter(a=>visible.some(s=>s.id===a.schedule_id)).length;
+ $('#cPending').textContent=cloudAttendance.filter(a=>a.replacement_status==='pending'&&visible.some(s=>s.id===a.schedule_id)).length;
+ $('#cloudScheduleRows').innerHTML=visible.map(s=>{
+  const att=cloudAttendance.find(a=>a.schedule_id===s.id&&a.supervisor_id===cloudUser.id);
+  const setting=cloudSettings.find(x=>x.session===s.session);
+  const time=setting?setting.start_time.slice(0,5)+'–'+setting.end_time.slice(0,5):'Belum diatur';
+  const enabled=!!setting&&openWindow(s);
+  const status=att?att.status.replace('_',' '):'Belum presensi';
+  return '<tr><td>'+esc(s.exam_date)+'</td><td>'+esc(s.level)+'</td><td>'+esc(s.room)+'</td><td>'+esc(s.session)+'</td><td>'+esc(s.supervisor_name)+'</td><td>'+esc(time)+'</td><td>'+
+   (att?'<span class="pill">'+esc(status)+'</span>':'<span class="pill">'+(enabled?'Presensi dibuka':'Terkunci')+'</span>')+
+   (att&&att.replacement_name?'<p>Pengganti: '+esc(att.replacement_name)+' ('+esc(att.replacement_status)+')</p>':'')+
+   (enabled&&!att?'<form class="cloudAttendanceForm" data-id="'+s.id+'"><select name="status"><option value="hadir">Hadir</option><option value="izin">Izin</option><option value="sakit">Sakit</option><option value="tidak_hadir">Tidak hadir</option></select><input name="replacement_name" placeholder="Nama pengawas pengganti (jika tidak hadir)"><input name="notes" placeholder="Catatan (opsional)"><button class="primary">Simpan</button></form>':'')+
+   '</td></tr>';
+ }).join('')||'<tr><td colspan="7">Tidak ada jadwal yang ditugaskan kepada akun ini.</td></tr>';
+ $('#settingsRows').innerHTML=cloudSettings.map(x=>'<p>'+x.session+': '+x.start_time.slice(0,5)+'–'+x.end_time.slice(0,5)+' · '+rupiah(x.fee_per_hour)+'/jam</p>').join('');
+ if(isAdmin){
+  const pending=cloudAttendance.filter(a=>a.replacement_status==='pending');
+  $('#replacementRows').innerHTML=pending.map(a=>{let s=cloudSchedules.find(x=>x.id===a.schedule_id);return s?'<tr><td>'+s.exam_date+'</td><td>'+esc(s.room)+'</td><td>'+s.session+'</td><td>'+esc(s.supervisor_name)+'</td><td>'+esc(a.replacement_name)+'</td><td>Menunggu</td><td><button data-approve="'+a.id+'">Setujui</button><button data-reject="'+a.id+'">Tolak</button></td></tr>':''}).join('')||'<tr><td colspan="7">Tidak ada pengganti yang menunggu persetujuan.</td></tr>';
+  const totals={};cloudAttendance.forEach(a=>{if(a.status!=='hadir'&&a.replacement_status!=='approved')return;let s=cloudSchedules.find(x=>x.id===a.schedule_id);if(!s)return;let set=cloudSettings.find(x=>x.session===s.session);if(!set)return;let who=a.replacement_status==='approved'?a.replacement_name:s.supervisor_name;let dur=(mins(set.end_time)-mins(set.start_time))/60;if(!totals[who])totals[who]={sessions:0,hours:0,fee:0};totals[who].sessions++;totals[who].hours+=dur;totals[who].fee+=dur*Number(set.fee_per_hour);}
+  $('#feeRows').innerHTML=Object.entries(totals).map(([n,v])=>'<tr><td>'+esc(n)+'</td><td>'+v.sessions+'</td><td>'+v.hours.toFixed(2)+'</td><td>'+rupiah(v.fee)+'</td></tr>').join('')||'<tr><td colspan="4">Belum ada data presensi yang memenuhi perhitungan honor.</td></tr>';
+ }
+}
+document.addEventListener('submit',async e=>{
+ if(e.target.id==='cloudLogin'){e.preventDefault();$('#cloudMsg').textContent='Memeriksa akun…';let d=Object.fromEntries(new FormData(e.target));let {data,error}=await sb.auth.signInWithPassword({email:d.email,password:d.password});if(error){$('#cloudMsg').textContent=error.message;return;}cloudUser=data.user;try{await cloudLoad();}catch(err){$('#cloudMsg').textContent='Gagal memuat data: '+err.message;}}
+ if(e.target.classList.contains('cloudAttendanceForm')){e.preventDefault();let id=e.target.dataset.id,d=Object.fromEntries(new FormData(e.target)),s=cloudSchedules.find(x=>x.id===id);if(!s||!openWindow(s)){alert('Waktu presensi belum dibuka atau sudah ditutup.');return;}if(d.status==='tidak_hadir'&&!d.replacement_name.trim()){alert('Isi nama pengawas pengganti jika pengawas utama tidak hadir.');return;}
+ const payload={schedule_id:id,supervisor_id:cloudUser.id,status:d.status,check_in_at:new Date().toISOString(),notes:d.notes||null,replacement_name:d.replacement_name.trim()||null,replacement_status:d.replacement_name.trim()?'pending':'none',replacement_submitted_by:d.replacement_name.trim()?cloudUser.id:null,replacement_submitted_at:d.replacement_name.trim()?new Date().toISOString():null};
+ const {error}=await sb.from('attendance').upsert(payload,{onConflict:'schedule_id,supervisor_id'});if(error){alert(error.message);return;}await cloudLoad();alert('Presensi tersimpan. Pengganti menunggu persetujuan admin.');}
+});
+$('#sessionSettings').onsubmit=async e=>{e.preventDefault();if(cloudProfile?.role!=='administrator')return;let d=Object.fromEntries(new FormData(e.target));if(mins(d.end_time)<=mins(d.start_time)){alert('Jam selesai harus setelah jam mulai.');return;}let {error}=await sb.from('exam_session_settings').upsert({...d,fee_per_hour:Number(d.fee_per_hour),updated_by:cloudUser.id},{onConflict:'session'});if(error){alert(error.message);return;}await cloudLoad();alert('Pengaturan sesi tersimpan.');};
+$('#replacementRows').addEventListener('click',async e=>{let id=e.target.dataset.approve||e.target.dataset.reject;if(!id)return;let approved=!!e.target.dataset.approve;let {error}=await sb.from('attendance').update({replacement_status:approved?'approved':'rejected',replacement_approved_by:cloudUser.id,replacement_approved_at:new Date().toISOString()}).eq('id',id);if(error){alert(error.message);return;}await cloudLoad();});
+$('#cloudRefresh').onclick=async()=>{try{await cloudLoad()}catch(e){alert(e.message)}};
+$('#cloudLogout').onclick=async()=>{await sb.auth.signOut();cloudUser=null;cloudProfile=null;$('#cloudPanel').classList.add('hidden');$('#cloudGate').classList.remove('hidden')};
+sb.auth.getSession().then(async({data})=>{if(data.session){cloudUser=data.session.user;try{await cloudLoad()}catch(e){$('#cloudMsg').textContent=e.message}}});
+setInterval(()=>{if(cloudUser&&cloudProfile)renderCloud()},15000);
+
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
