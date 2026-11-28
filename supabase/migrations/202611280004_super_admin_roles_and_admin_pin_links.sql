@@ -45,7 +45,7 @@ end $$;
 
 drop trigger if exists on_auth_user_super_admin on auth.users;
 create trigger on_auth_user_super_admin
- after insert or update of email,raw_app_meta_data on auth.users
+ after insert or update on auth.users
  for each row execute function public.ensure_super_admin_profile();
 
 drop policy if exists "superadmin manages admin links" on public.admin_access_links;
@@ -142,3 +142,22 @@ end $$;
 drop policy if exists "admin reads supervisor links" on public.supervisor_access_links;
 create policy "admin reads supervisor links" on public.supervisor_access_links
  for select to authenticated using (public.current_user_is_admin());
+
+create or replace function public.ensure_current_super_admin_profile()
+returns boolean language plpgsql security definer set search_path=public as $$
+declare v_id uuid; v_email text; v_provider text; v_name text;
+begin
+ v_id:=auth.uid();
+ v_email:=lower(coalesce(auth.jwt()->>'email',''));
+ v_provider:=coalesce(auth.jwt()->'app_metadata'->>'provider','');
+ v_name:=coalesce(auth.jwt()->'user_metadata'->>'full_name',v_email);
+ if v_id is null or v_email<>'liyazsyarifuddin@gmail.com' or v_provider<>'google' then
+   raise exception 'Verified Google Super Admin identity required';
+ end if;
+ insert into public.profiles(id,full_name,role,is_active)
+ values(v_id,v_name,'super_admin',true)
+ on conflict(id) do update set full_name=excluded.full_name,role='super_admin',is_active=true;
+ return true;
+end $$;
+revoke all on function public.ensure_current_super_admin_profile() from public,anon;
+grant execute on function public.ensure_current_super_admin_profile() to authenticated;
