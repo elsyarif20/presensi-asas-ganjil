@@ -25,8 +25,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}@media(m
 <header><small>PANITIA ASESMEN SUMATIF • SMA ISLAM AL-GHOZALI</small><h1>Presensi Pengawas Ujian</h1><p>Pondok Modern Al-Ghozali · Tahun Pelajaran 2026–2027</p></header>
 <!-- Cloud attendance workflow -->
 <section id="cloudGate" style="max-width:760px;margin:24px auto;padding:18px">
- <div class="card"><h2>Masuk Presensi Pengawas</h2><p class="muted">Gunakan akun yang telah dibuat panitia. Hak akses ditentukan oleh administrator.</p>
- <form id="cloudLogin"><label>Email</label><input name="email" type="email" required autocomplete="username"><label>Password</label><input name="password" type="password" required autocomplete="current-password"><div class="actions"><button class="primary">Masuk</button></div></form>
+ <div class="card"><h2 id="entryTitle">Akses Presensi Pengawas</h2><p id="entryHelp" class="muted">Admin masuk menggunakan akun administrator. Pengawas hanya dapat masuk melalui tautan harian dari admin.</p>
+ <form id="cloudLogin"><label>Email admin</label><input name="email" type="email" required autocomplete="username"><label>Password admin</label><input name="password" type="password" required autocomplete="current-password"><div class="actions"><button class="primary">Masuk sebagai Admin</button></div></form>
+ <div id="linkEntry" class="hidden"><p class="notice">Tautan tugas terdeteksi. Tekan tombol di bawah untuk membuka presensi tanpa PIN atau akun pengawas.</p><button class="primary" id="openDailyLink">Buka Presensi Saya</button></div>
  <p id="cloudMsg" class="muted"></p></div>
 </section>
 <section id="cloudPanel" class="hidden" style="max-width:1180px;margin:20px auto;padding:0 16px">
@@ -34,6 +35,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}@media(m
  <div class="grid"><div><div class="muted">Jadwal hari ini</div><div class="stat" id="cToday">0</div></div><div><div class="muted">Sudah presensi</div><div class="stat" id="cDone">0</div></div><div><div class="muted">Pengganti menunggu</div><div class="stat" id="cPending">0</div></div></div></div>
  <div class="card"><h2>Jadwal dan konfirmasi kehadiran</h2><p class="muted">Daftar nama dan jenjang mengikuti jadwal resmi. Form dibuka otomatis 5 menit sebelum sesi dan ditutup 5 menit setelah sesi berakhir.</p><div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Jenjang</th><th>Ruang/Kelas</th><th>Sesi</th><th>Pengawas utama</th><th>Jam</th><th>Presensi / Pengganti</th></tr></thead><tbody id="cloudScheduleRows"></tbody></table></div></div>
  <div id="adminCloud" class="hidden">
+  <div class="card"><h2>Link Presensi Harian Pengawas</h2><p class="muted">Pilih penugasan dan batas kedaluwarsa. Sistem membuat tautan unik tanpa PIN; tautan hanya berlaku untuk satu penugasan dan dapat dicabut.</p><div class="row"><div><label>Penugasan</label><select id="linkSchedule"></select></div><div><label>Berlaku sampai (WIB)</label><input id="linkExpiry" type="datetime-local"></div></div><div class="actions"><button class="primary" id="createDailyLink">Buat Link Harian</button></div><div id="newDailyLink"></div><div class="tablewrap"><table><thead><tr><th>Pengawas</th><th>Tanggal</th><th>Ruang</th><th>Sesi</th><th>Kedaluwarsa</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="dailyLinkRows"></tbody></table></div></div>
   <div class="card"><h2>Pengaturan jam sesi dan fee</h2><p class="muted">Tarif dihitung per jam berdasarkan durasi sesi. Pengaturan berlaku untuk semua jadwal dengan nomor sesi yang sama.</p>
    <form id="sessionSettings"><div class="row"><div><label>Sesi</label><select name="session"><option>I</option><option>II</option><option>III</option></select></div><div><label>Jam mulai</label><input name="start_time" type="time" required></div><div><label>Jam selesai</label><input name="end_time" type="time" required></div><div><label>Fee per jam (Rp)</label><input name="fee_per_hour" type="number" min="0" step="500" required></div></div><div class="actions"><button class="primary">Simpan pengaturan sesi</button></div></form>
    <div id="settingsRows"></div>
@@ -175,6 +177,7 @@ async function cloudLoad(){
  ]);
  if(p.error)throw p.error;if(s.error)throw s.error;if(a.error)throw a.error;if(t.error)throw t.error;
  cloudProfile=p.data;cloudSchedules=s.data||[];cloudAttendance=a.data||[];cloudSettings=t.data||[];
+ if(cloudProfile.role!=='administrator'){await sb.auth.signOut();cloudUser=null;throw new Error('Akses ditolak. Hanya administrator yang dapat login. Pengawas gunakan link harian.');}
  if(!cloudSchedules.length && cloudProfile.role==='administrator'){await seedCloudSchedules();return cloudLoad();}
  $('#cloudGate').classList.add('hidden');$('#legacyMain').classList.add('hidden');$('#cloudPanel').classList.remove('hidden');
  $('#cloudWelcome').textContent='Halo, '+cloudProfile.full_name;
@@ -201,6 +204,8 @@ function renderCloud(){
    '</td></tr>';
  }).join('')||'<tr><td colspan="7">Tidak ada jadwal yang ditugaskan kepada akun ini.</td></tr>';
  $('#settingsRows').innerHTML=cloudSettings.map(x=>'<p>'+x.session+': '+x.start_time.slice(0,5)+'–'+x.end_time.slice(0,5)+' · '+rupiah(x.fee_per_hour)+'/jam</p>').join('');
+ const ls=$('#linkSchedule');if(ls){const prev=ls.value;ls.innerHTML='<option value="">Pilih penugasan</option>'+cloudSchedules.map(x=>'<option value="'+x.id+'">'+esc(x.exam_date)+' · '+esc(x.level)+' · Ruang '+esc(x.room)+' · Sesi '+esc(x.session)+' · '+esc(x.supervisor_name)+'</option>').join('');if(prev)ls.value=prev;}
+ await renderDailyLinks();
  if(isAdmin){
   const pending=cloudAttendance.filter(a=>a.replacement_status==='pending');
   $('#replacementRows').innerHTML=pending.map(a=>{let s=cloudSchedules.find(x=>x.id===a.schedule_id);return s?'<tr><td>'+s.exam_date+'</td><td>'+esc(s.room)+'</td><td>'+s.session+'</td><td>'+esc(s.supervisor_name)+'</td><td>'+esc(a.replacement_name)+'</td><td>Menunggu</td><td><button data-approve="'+a.id+'">Setujui</button><button data-reject="'+a.id+'">Tolak</button></td></tr>':''}).join('')||'<tr><td colspan="7">Tidak ada pengganti yang menunggu persetujuan.</td></tr>';
@@ -208,6 +213,38 @@ function renderCloud(){
   $('#feeRows').innerHTML=Object.entries(totals).map(([n,v])=>'<tr><td>'+esc(n)+'</td><td>'+v.sessions+'</td><td>'+v.hours.toFixed(2)+'</td><td>'+rupiah(v.fee)+'</td></tr>').join('')||'<tr><td colspan="4">Belum ada data presensi yang memenuhi perhitungan honor.</td></tr>';
  }
 }
+
+async function renderDailyLinks(){
+ const {data,error}=await sb.from('supervisor_access_links').select('id,schedule_id,expires_at,revoked_at,created_at').order('created_at',{ascending:false}).limit(100);
+ if(error)throw error;
+ $('#dailyLinkRows').innerHTML=(data||[]).map(l=>{const sc=cloudSchedules.find(x=>x.id===l.schedule_id);return '<tr><td>'+esc(sc?.supervisor_name||'-')+'</td><td>'+esc(sc?.exam_date||'-')+'</td><td>'+esc(sc?.room||'-')+'</td><td>'+esc(sc?.session||'-')+'</td><td>'+esc(new Date(l.expires_at).toLocaleString('id-ID'))+'</td><td>'+(l.revoked_at?'Dicabut':new Date(l.expires_at)<new Date()?'Kedaluwarsa':'Aktif')+'</td><td>'+(l.revoked_at?'—':'<button data-revoke-link="'+l.id+'">Cabut</button>')+'</td></tr>'}).join('')||'<tr><td colspan="7">Belum ada link harian.</td></tr>';
+}
+$('#createDailyLink').onclick=async()=>{
+ const scheduleId=$('#linkSchedule').value, expiry=$('#linkExpiry').value;
+ if(!scheduleId||!expiry){alert('Pilih penugasan dan waktu kedaluwarsa.');return;}
+ const {data,error}=await sb.rpc('admin_create_supervisor_link',{p_schedule_id:scheduleId,p_expires_at:new Date(expiry).toISOString()});
+ if(error){alert('Gagal membuat link: '+error.message);return;}
+ const url=new URL(location.href);url.search='';url.searchParams.set('access',data);
+ $('#newDailyLink').innerHTML='<p class="notice">Link berhasil dibuat. Bagikan hanya kepada pengawas yang bersangkutan.</p><input readonly value="'+esc(url.toString())+'"><div class="actions"><button id="copyDailyLink">Salin Link</button></div>';
+ $('#copyDailyLink').onclick=()=>navigator.clipboard.writeText(url.toString());
+ await renderDailyLinks();
+};
+$('#dailyLinkRows').addEventListener('click',async e=>{const id=e.target.dataset.revokeLink;if(!id)return;const {error}=await sb.rpc('admin_revoke_supervisor_link',{p_link_id:id});if(error){alert(error.message);return;}await renderDailyLinks();});
+async function openSupervisorLink(){
+ const token=new URLSearchParams(location.search).get('access');if(!token)return;
+ $('#cloudLogin').classList.add('hidden');$('#entryTitle').textContent='Presensi Pengawas';$('#entryHelp').textContent='Akses khusus untuk penugasan Anda. Tidak memerlukan PIN atau akun.';
+ $('#linkEntry').classList.remove('hidden');
+ $('#openDailyLink').onclick=async()=>{
+  $('#cloudMsg').textContent='Memvalidasi tautan…';
+  const {data,error}=await sb.rpc('get_supervisor_link',{p_token:token});
+  if(error||!data){$('#cloudMsg').textContent='Link tidak valid, sudah dicabut, atau kedaluwarsa.';return;}
+  const sc=data;
+  $('#cloudMsg').innerHTML='<b>'+esc(sc.supervisor_name)+'</b><br>'+esc(sc.exam_date)+' · '+esc(sc.level)+' · Ruang '+esc(sc.room)+' · Sesi '+esc(sc.session);
+  $('#linkEntry').innerHTML='<h3>Konfirmasi Kehadiran</h3><form id="tokenAttendance"><label>Status</label><select name="status"><option value="hadir">Hadir</option><option value="izin">Izin</option><option value="sakit">Sakit</option><option value="tidak_hadir">Tidak hadir</option></select><label>Nama pengawas pengganti (jika tidak hadir)</label><input name="replacement_name"><label>Catatan</label><textarea name="notes"></textarea><div class="actions"><button class="primary">Kirim Presensi</button></div></form>';
+  $('#tokenAttendance').onsubmit=async ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));if(d.status==='tidak_hadir'&&!d.replacement_name.trim()){alert('Isi nama pengganti.');return;}const {error:saveError}=await sb.rpc('submit_supervisor_link_attendance',{p_token:token,p_status:d.status,p_replacement_name:d.replacement_name.trim()||null,p_notes:d.notes||null});if(saveError){alert(saveError.message);return;}$('#linkEntry').innerHTML='<p class="notice">Presensi berhasil dikirim. Terima kasih.</p>';};
+ };
+}
+
 document.addEventListener('submit',async e=>{
  if(e.target.id==='cloudLogin'){e.preventDefault();$('#cloudMsg').textContent='Memeriksa akun…';let d=Object.fromEntries(new FormData(e.target));let {data,error}=await sb.auth.signInWithPassword({email:d.email,password:d.password});if(error){$('#cloudMsg').textContent=error.message;return;}cloudUser=data.user;try{await cloudLoad();}catch(err){$('#cloudMsg').textContent='Gagal memuat data: '+err.message;}}
  if(e.target.classList.contains('cloudAttendanceForm')){e.preventDefault();let id=e.target.dataset.id,d=Object.fromEntries(new FormData(e.target)),s=cloudSchedules.find(x=>x.id===id);if(!s||!openWindow(s)){alert('Waktu presensi belum dibuka atau sudah ditutup.');return;}if(d.status==='tidak_hadir'&&!d.replacement_name.trim()){alert('Isi nama pengawas pengganti jika pengawas utama tidak hadir.');return;}
@@ -218,6 +255,7 @@ $('#sessionSettings').onsubmit=async e=>{e.preventDefault();if(cloudProfile?.rol
 $('#replacementRows').addEventListener('click',async e=>{let id=e.target.dataset.approve||e.target.dataset.reject;if(!id)return;let approved=!!e.target.dataset.approve;let {error}=await sb.from('attendance').update({replacement_status:approved?'approved':'rejected',replacement_approved_by:cloudUser.id,replacement_approved_at:new Date().toISOString()}).eq('id',id);if(error){alert(error.message);return;}await cloudLoad();});
 $('#cloudRefresh').onclick=async()=>{try{await cloudLoad()}catch(e){alert(e.message)}};
 $('#cloudLogout').onclick=async()=>{await sb.auth.signOut();cloudUser=null;cloudProfile=null;$('#cloudPanel').classList.add('hidden');$('#cloudGate').classList.remove('hidden')};
+openSupervisorLink();
 sb.auth.getSession().then(async({data})=>{if(data.session){cloudUser=data.session.user;try{await cloudLoad()}catch(e){$('#cloudMsg').textContent=e.message}}});
 setInterval(()=>{if(cloudUser&&cloudProfile)renderCloud()},15000);
 
