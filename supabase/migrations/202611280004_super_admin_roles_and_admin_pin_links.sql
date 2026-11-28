@@ -138,3 +138,7 @@ begin
  update public.supervisor_access_links set revoked_at=now() where id=p_link_id and revoked_at is null;
  return found;
 end $$;
+
+drop policy if exists "admin reads supervisor links" on public.supervisor_access_links;
+create policy "admin reads supervisor links" on public.supervisor_access_links
+ for select to authenticated using (public.current_user_is_admin());
