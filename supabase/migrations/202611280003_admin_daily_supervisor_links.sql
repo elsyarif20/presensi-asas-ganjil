@@ -2,6 +2,7 @@
 create extension if not exists pgcrypto;
 
 alter table public.attendance alter column supervisor_id drop not null;
+create unique index if not exists attendance_daily_link_schedule_unique on public.attendance(schedule_id) where supervisor_id is null;
 
 create table if not exists public.supervisor_access_links (
   id uuid primary key default gen_random_uuid(),
@@ -62,7 +63,7 @@ begin
  if p_status='tidak_hadir' and coalesce(trim(p_replacement_name),'')='' then raise exception 'Replacement name is required'; end if;
  insert into public.attendance(schedule_id,supervisor_id,status,check_in_at,notes,replacement_name,replacement_status,replacement_submitted_at)
  values(v_schedule,null,p_status,now(),nullif(p_notes,''),nullif(trim(p_replacement_name),''),case when nullif(trim(p_replacement_name),'') is null then 'none' else 'pending' end,case when nullif(trim(p_replacement_name),'') is null then null else now() end)
- on conflict (schedule_id,supervisor_id) do update set status=excluded.status,check_in_at=excluded.check_in_at,notes=excluded.notes,replacement_name=excluded.replacement_name,replacement_status=excluded.replacement_status,replacement_submitted_at=excluded.replacement_submitted_at;
+ on conflict (schedule_id) where supervisor_id is null do update set status=excluded.status,check_in_at=excluded.check_in_at,notes=excluded.notes,replacement_name=excluded.replacement_name,replacement_status=excluded.replacement_status,replacement_submitted_at=excluded.replacement_submitted_at;
  return true;
 end $$;
 
