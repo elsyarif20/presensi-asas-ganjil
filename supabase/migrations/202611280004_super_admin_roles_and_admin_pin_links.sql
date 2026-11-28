@@ -59,7 +59,7 @@ create or replace function public.superadmin_create_admin_link(
 declare v_token text;
 begin
  if not public.current_user_is_super_admin() then raise exception 'Super Admin access required'; end if;
- if p_admin_email !~* '^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$' then raise exception 'Email admin tidak valid'; end if;
+ if p_admin_email !~* '^[A-Z0-9._%+-]+@[A-Z0-9.-]+[.][A-Z]{2,}$' then raise exception 'Email admin tidak valid'; end if;
  if p_pin !~ '^[0-9]{6}$' then raise exception 'PIN harus 6 digit'; end if;
  if p_expires_at<=now() or p_expires_at>now()+interval '30 days' then raise exception 'Masa berlaku maksimal 30 hari'; end if;
  v_token:=encode(gen_random_bytes(32),'hex');
