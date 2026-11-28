@@ -36,7 +36,7 @@ begin
 end $$;
 
 create or replace function public.get_supervisor_link(p_token text)
-returns jsonb language plpgsql security definer set search_path=public,extensions as $
+returns jsonb language plpgsql security definer set search_path=public,extensions as $$
 declare v jsonb;
 begin
  if p_token is null or length(p_token)<50 then return null; end if;
@@ -48,7 +48,7 @@ begin
 end $$;
 
 create or replace function public.submit_supervisor_link_attendance(p_token text,p_status text,p_replacement_name text default null,p_notes text default null)
-returns boolean language plpgsql security definer set search_path=public,extensions as $
+returns boolean language plpgsql security definer set search_path=public,extensions as $$
 declare v_schedule uuid; v_name text; v_session text; v_setting record; v_now time;
 begin
  if p_status not in ('hadir','izin','sakit','tidak_hadir') then raise exception 'Invalid attendance status'; end if;
