@@ -190,6 +190,7 @@ async function cloudLoad(){
  $('#superAdminTools').classList.toggle('hidden',cloudProfile.role!=='super_admin');
  $('#cloudLogin').classList.toggle('hidden',true);
  renderCloud();
+ if(cloudProfile.role==='super_admin')renderManagedAdmins();
 }
 async function renderCloud(){
  const isAdmin=['administrator','super_admin'].includes(cloudProfile.role),today=todayJakarta();
