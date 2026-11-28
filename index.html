@@ -182,7 +182,7 @@ async function cloudLoad(){
  if(p.error)throw p.error;if(s.error)throw s.error;if(a.error)throw a.error;if(t.error)throw t.error;
  cloudProfile=p.data;cloudSchedules=s.data||[];cloudAttendance=a.data||[];cloudSettings=t.data||[];
  if(!['administrator','super_admin'].includes(cloudProfile.role)){await sb.auth.signOut();cloudUser=null;throw new Error('Akses ditolak. Akun ini bukan Admin atau Super Admin.');}
- if(!cloudSchedules.length && cloudProfile.role==='administrator'){await seedCloudSchedules();return cloudLoad();}
+ if(!cloudSchedules.length && ['administrator','super_admin'].includes(cloudProfile.role)){await seedCloudSchedules();return cloudLoad();}
  $('#cloudGate').classList.add('hidden');$('#legacyMain').classList.add('hidden');$('#cloudPanel').classList.remove('hidden');
  $('#cloudWelcome').textContent=(cloudProfile.role==='super_admin'?'Super Admin · ':'Halo, ')+cloudProfile.full_name;
  $('#cloudRole').textContent=cloudProfile.role==='super_admin'?'Akses tertinggi sistem':cloudProfile.role==='administrator'?'Administrator':'Pengawas';
@@ -190,7 +190,7 @@ async function cloudLoad(){
  renderCloud();
 }
 function renderCloud(){
- const isAdmin=cloudProfile.role==='administrator',today=todayJakarta();
+ const isAdmin=['administrator','super_admin'].includes(cloudProfile.role),today=todayJakarta();
  const visible=cloudSchedules.filter(s=>isAdmin||s.supervisor_name.toLowerCase()===cloudProfile.full_name.toLowerCase());
  $('#cToday').textContent=visible.filter(s=>s.exam_date===today).length;
  $('#cDone').textContent=cloudAttendance.filter(a=>visible.some(s=>s.id===a.schedule_id)).length;
