@@ -155,8 +155,8 @@ $('#restore').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].te
 $('#clearAll').onclick=()=>{if(confirm('Hapus semua data lokal?')){['attendance','schedule','minutes','rules'].forEach(k=>localStorage.removeItem('pa_'+k));render()}};render();
 
 /* Supabase-backed attendance and administration */
-const SB_URL='https://wwqsmkeixhgwemxydpta.supabase.co';
-const SB_KEY='sb_publishable_g1ZqOiOc1djj6m9gGDIz2w_Nl2CgI__';
+const SB_URL='https://tkxsodxqbnvvnmpthcfz.supabase.co';
+const SB_KEY='sb_publishable_LZKkNlA5EidM-db2QW36Rw_uOojjV4e';
 const sb=window.supabase.createClient(SB_URL,SB_KEY);
 let cloudUser=null, cloudProfile=null, cloudSchedules=[], cloudAttendance=[], cloudSettings=[];
 const rupiah=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n||0));
