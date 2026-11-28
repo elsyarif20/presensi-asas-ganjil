@@ -246,7 +246,28 @@ async function openSupervisorLink(){
 }
 
 document.addEventListener('submit',async e=>{
- if(e.target.id==='cloudLogin'){e.preventDefault();$('#cloudMsg').textContent='Memeriksa akun…';let d=Object.fromEntries(new FormData(e.target));let {data,error}=await sb.auth.signInWithPassword({email:d.email,password:d.password});if(error){$('#cloudMsg').textContent=error.message;return;}cloudUser=data.user;try{await cloudLoad();}catch(err){$('#cloudMsg').textContent='Gagal memuat data: '+err.message;}}
+ if(e.target.id==='cloudLogin'){
+  e.preventDefault();
+  const form=e.target, button=form.querySelector('button[type="submit"],button:not([type])');
+  const emailInput=form.querySelector('input[name="email"]'), passwordInput=form.querySelector('input[name="password"]');
+  const email=emailInput?.value.trim()||'', password=passwordInput?.value||'';
+  const showLoginError=message=>{const box=$('#cloudMsg');box.textContent=message;box.style.color='#b42318';box.style.fontWeight='600';};
+  if(!email||!password){showLoginError('Email dan password wajib diisi.');return;}
+  if(button){button.disabled=true;button.textContent='Memeriksa akun…';}
+  $('#cloudMsg').textContent='Menghubungkan ke server autentikasi…';
+  try{
+   const {data,error}=await sb.auth.signInWithPassword({email,password});
+   if(error){showLoginError('Login gagal: '+error.message);passwordInput.value='';passwordInput.focus();return;}
+   if(!data?.user){showLoginError('Autentikasi tidak mengembalikan data pengguna. Silakan coba lagi.');return;}
+   cloudUser=data.user;
+   $('#cloudMsg').style.color='var(--muted)';
+   $('#cloudMsg').textContent='Login berhasil. Memuat profil dan data admin…';
+   try{await cloudLoad();}
+   catch(err){showLoginError('Login berhasil, tetapi dashboard gagal dimuat: '+(err?.message||String(err))+' | Periksa profil administrator dan tabel Supabase.');}
+  }catch(err){showLoginError('Terjadi kesalahan saat login: '+(err?.message||String(err)));}
+  finally{if(button){button.disabled=false;button.textContent='Masuk sebagai Admin';}}
+  return;
+ }
  if(e.target.classList.contains('cloudAttendanceForm')){e.preventDefault();let id=e.target.dataset.id,d=Object.fromEntries(new FormData(e.target)),s=cloudSchedules.find(x=>x.id===id);if(!s||!openWindow(s)){alert('Waktu presensi belum dibuka atau sudah ditutup.');return;}if(d.status==='tidak_hadir'&&!d.replacement_name.trim()){alert('Isi nama pengawas pengganti jika pengawas utama tidak hadir.');return;}
  const payload={schedule_id:id,supervisor_id:cloudUser.id,status:d.status,check_in_at:new Date().toISOString(),notes:d.notes||null,replacement_name:d.replacement_name.trim()||null,replacement_status:d.replacement_name.trim()?'pending':'none',replacement_submitted_by:d.replacement_name.trim()?cloudUser.id:null,replacement_submitted_at:d.replacement_name.trim()?new Date().toISOString():null};
  const {error}=await sb.from('attendance').upsert(payload,{onConflict:'schedule_id,supervisor_id'});if(error){alert(error.message);return;}await cloudLoad();alert('Presensi tersimpan. Pengganti menunggu persetujuan admin.');}
