@@ -36,25 +36,25 @@ begin
 end $$;
 
 create or replace function public.get_supervisor_link(p_token text)
-returns jsonb language plpgsql security definer set search_path=public as $$
+returns jsonb language plpgsql security definer set search_path=public,extensions as $
 declare v jsonb;
 begin
  if p_token is null or length(p_token)<50 then return null; end if;
  select jsonb_build_object('id',s.id,'exam_date',s.exam_date,'level',s.level,'room',s.room,'session',s.session,'supervisor_name',s.supervisor_name)
  into v
  from public.supervisor_access_links l join public.exam_schedules s on s.id=l.schedule_id
- where l.token_hash=encode(digest(p_token,'sha256'),'hex') and l.revoked_at is null and l.expires_at>now();
+ where l.token_hash=encode(extensions.digest(p_token,'sha256'),'hex') and l.revoked_at is null and l.expires_at>now();
  return v;
 end $$;
 
 create or replace function public.submit_supervisor_link_attendance(p_token text,p_status text,p_replacement_name text default null,p_notes text default null)
-returns boolean language plpgsql security definer set search_path=public as $$
+returns boolean language plpgsql security definer set search_path=public,extensions as $
 declare v_schedule uuid; v_name text; v_session text; v_setting record; v_now time;
 begin
  if p_status not in ('hadir','izin','sakit','tidak_hadir') then raise exception 'Invalid attendance status'; end if;
  select s.id,s.supervisor_name,s.session into v_schedule,v_name,v_session
  from public.supervisor_access_links l join public.exam_schedules s on s.id=l.schedule_id
- where l.token_hash=encode(digest(p_token,'sha256'),'hex') and l.revoked_at is null and l.expires_at>now();
+ where l.token_hash=encode(extensions.digest(p_token,'sha256'),'hex') and l.revoked_at is null and l.expires_at>now();
  if v_schedule is null then raise exception 'Link invalid, revoked, or expired'; end if;
  select start_time,end_time into v_setting from public.exam_session_settings where session=v_session;
  if not found then raise exception 'Session time has not been configured'; end if;
