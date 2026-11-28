@@ -1,0 +1,3148 @@
+{
+  "schema": "presensi-pengawas-alghozali/v1",
+  "metadata": {
+    "nama_aplikasi": "Presensi Pengawas Ujian Al-Ghozali",
+    "penyelenggara": "SMA Islam Al-Ghozali / Pondok Modern Al Ghozali",
+    "tahun_pelajaran": "2026-2027",
+    "semester": "Ganjil",
+    "jenis_ujian": "Penilaian Akhir Semester (PAS) / Asesmen Sumatif",
+    "dibuat_berdasarkan": [
+      "JADWAL PENGAWAS UJIAN TULIS PAS TMMIA GANJIL 2026-2027.pdf",
+      "JADWAL PENGAWAS MAPEL UNGGULAN.pdf",
+      "TATA TERTIB PENGAWAS UJIAN ( ASAS ).pdf"
+    ],
+    "format_tanggal": "YYYY-MM-DD",
+    "keterangan": "Nama dan penugasan mengikuti dokumen sumber. Ejaan nama dipertahankan sedekat mungkin dengan teks hasil ekstraksi PDF."
+  },
+  "referensi": {
+    "tanggal_ujian": [
+      {
+        "tanggal": "2026-11-30",
+        "hari": "Senin"
+      },
+      {
+        "tanggal": "2026-12-01",
+        "hari": "Selasa"
+      },
+      {
+        "tanggal": "2026-12-02",
+        "hari": "Rabu"
+      },
+      {
+        "tanggal": "2026-12-03",
+        "hari": "Kamis"
+      },
+      {
+        "tanggal": "2026-12-04",
+        "hari": "Jumat"
+      }
+    ],
+    "sesi_tmmia": [
+      "I",
+      "II",
+      "III"
+    ],
+    "sesi_mapel_unggulan": [
+      "I"
+    ]
+  },
+  "jadwal": {
+    "tmmia": {
+      "judul_sumber": "Jadwal Pengawas Ujian Penilaian Akhir Semester (PTS) Ganjil",
+      "rentang_tanggal": [
+        "2026-11-30",
+        "2026-12-04"
+      ],
+      "jumlah_ruang": {
+        "SMA": 10,
+        "SMP": 16
+      },
+      "jumlah_penugasan_terisi": 270,
+      "jumlah_slot_kosong_sumber": 16,
+      "penugasan": [
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMA",
+          "ruang": "1",
+          "sesi": "I",
+          "nama_pengawas": "Rizki karomah, S.Si",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMA",
+          "ruang": "1",
+          "sesi": "II",
+          "nama_pengawas": "Nailul Kunni Furoida, S.Gz",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMA",
+          "ruang": "1",
+          "sesi": "I",
+          "nama_pengawas": "Ahdini Rahmatillah, LC., S.S.I.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMA",
+          "ruang": "1",
+          "sesi": "II",
+          "nama_pengawas": "Nurlaila M.Pd.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "1",
+          "sesi": "I",
+          "nama_pengawas": "Padlin, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "1",
+          "sesi": "II",
+          "nama_pengawas": "Lulu Zahrotun Nisa, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "1",
+          "sesi": "III",
+          "nama_pengawas": "Rizki karomah, S.Si",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMA",
+          "ruang": "1",
+          "sesi": "I",
+          "nama_pengawas": "Ir. Rahmawati, M.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMA",
+          "ruang": "1",
+          "sesi": "II",
+          "nama_pengawas": "Rizki karomah, S.Si",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMA",
+          "ruang": "1",
+          "sesi": "I",
+          "nama_pengawas": "Ahdini Rahmatillah, LC., S.S.I.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMA",
+          "ruang": "1",
+          "sesi": "II",
+          "nama_pengawas": "Nailul Kunni Furoida, S.Gz",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMA",
+          "ruang": "2",
+          "sesi": "I",
+          "nama_pengawas": "Ir. Rahmawati, M.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMA",
+          "ruang": "2",
+          "sesi": "II",
+          "nama_pengawas": "Rizki karomah, S.Si",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMA",
+          "ruang": "2",
+          "sesi": "I",
+          "nama_pengawas": "Venti Rakhmawati, M. Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMA",
+          "ruang": "2",
+          "sesi": "II",
+          "nama_pengawas": "Ahdini Rahmatillah, LC., S.S.I.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "2",
+          "sesi": "I",
+          "nama_pengawas": "Hj. Barirotul Choiriyah, S.E.I",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "2",
+          "sesi": "II",
+          "nama_pengawas": "Padlin, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "2",
+          "sesi": "III",
+          "nama_pengawas": "Lulu Zahrotun Nisa, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMA",
+          "ruang": "2",
+          "sesi": "I",
+          "nama_pengawas": "Nurlaila M.Pd.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMA",
+          "ruang": "2",
+          "sesi": "II",
+          "nama_pengawas": "Ir. Rahmawati, M.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMA",
+          "ruang": "2",
+          "sesi": "I",
+          "nama_pengawas": "Venti Rakhmawati, M. Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMA",
+          "ruang": "2",
+          "sesi": "II",
+          "nama_pengawas": "Ahdini Rahmatillah, LC., S.S.I.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMA",
+          "ruang": "3",
+          "sesi": "I",
+          "nama_pengawas": "Lulu Zahrotun Nisa, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMA",
+          "ruang": "3",
+          "sesi": "II",
+          "nama_pengawas": "Ir. Rahmawati, M.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMA",
+          "ruang": "3",
+          "sesi": "I",
+          "nama_pengawas": "Padlin, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMA",
+          "ruang": "3",
+          "sesi": "II",
+          "nama_pengawas": "Venti Rakhmawati, M. Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "3",
+          "sesi": "I",
+          "nama_pengawas": "Ahdini Rahmatillah, LC., S.S.I.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "3",
+          "sesi": "II",
+          "nama_pengawas": "Hj. Barirotul Choiriyah, S.E.I",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "3",
+          "sesi": "III",
+          "nama_pengawas": "Padlin, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMA",
+          "ruang": "3",
+          "sesi": "I",
+          "nama_pengawas": "Venti Rakhmawati, M. Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMA",
+          "ruang": "3",
+          "sesi": "II",
+          "nama_pengawas": "Nurlaila M.Pd.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMA",
+          "ruang": "3",
+          "sesi": "I",
+          "nama_pengawas": "Lulu Zahrotun Nisa, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMA",
+          "ruang": "3",
+          "sesi": "II",
+          "nama_pengawas": "Venti Rakhmawati, M. Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMA",
+          "ruang": "4",
+          "sesi": "I",
+          "nama_pengawas": "Hj. Barirotul Choiriyah, S.E.I",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMA",
+          "ruang": "4",
+          "sesi": "II",
+          "nama_pengawas": "Lulu Zahrotun Nisa, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMA",
+          "ruang": "4",
+          "sesi": "I",
+          "nama_pengawas": "Ir. Rahmawati, M.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMA",
+          "ruang": "4",
+          "sesi": "II",
+          "nama_pengawas": "Padlin, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "4",
+          "sesi": "I",
+          "nama_pengawas": "Rizki karomah, S.Si",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "4",
+          "sesi": "II",
+          "nama_pengawas": "Ahdini Rahmatillah, LC., S.S.I.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "4",
+          "sesi": "III",
+          "nama_pengawas": "Hj. Barirotul Choiriyah, S.E.I",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMA",
+          "ruang": "4",
+          "sesi": "I",
+          "nama_pengawas": "Padlin, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMA",
+          "ruang": "4",
+          "sesi": "II",
+          "nama_pengawas": "Venti Rakhmawati, M. Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMA",
+          "ruang": "4",
+          "sesi": "I",
+          "nama_pengawas": "Nurlaila M.Pd.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMA",
+          "ruang": "4",
+          "sesi": "II",
+          "nama_pengawas": "Lulu Zahrotun Nisa, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMA",
+          "ruang": "5",
+          "sesi": "I",
+          "nama_pengawas": "Nailul Kunni Furoida, S.Gz",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMA",
+          "ruang": "5",
+          "sesi": "II",
+          "nama_pengawas": "Hj. Barirotul Choiriyah, S.E.I",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMA",
+          "ruang": "5",
+          "sesi": "I",
+          "nama_pengawas": "Nurlaila M.Pd.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMA",
+          "ruang": "5",
+          "sesi": "II",
+          "nama_pengawas": "Ir. Rahmawati, M.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "5",
+          "sesi": "I",
+          "nama_pengawas": "Lulu Zahrotun Nisa, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "5",
+          "sesi": "II",
+          "nama_pengawas": "Rizki karomah, S.Si",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "5",
+          "sesi": "III",
+          "nama_pengawas": "Ahdini Rahmatillah, LC., S.S.I.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMA",
+          "ruang": "5",
+          "sesi": "I",
+          "nama_pengawas": "Rizki karomah, S.Si",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMA",
+          "ruang": "5",
+          "sesi": "II",
+          "nama_pengawas": "Padlin, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMA",
+          "ruang": "5",
+          "sesi": "I",
+          "nama_pengawas": "Nailul Kunni Furoida, S.Gz",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMA",
+          "ruang": "5",
+          "sesi": "II",
+          "nama_pengawas": "Nurlaila M.Pd.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMA",
+          "ruang": "6",
+          "sesi": "I",
+          "nama_pengawas": "Khairil Fahmi, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMA",
+          "ruang": "6",
+          "sesi": "II",
+          "nama_pengawas": "Ade Ihsan Firdaus",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMA",
+          "ruang": "6",
+          "sesi": "I",
+          "nama_pengawas": "Ahmad Lujaenilma, S.Kom",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMA",
+          "ruang": "6",
+          "sesi": "II",
+          "nama_pengawas": "Muhammad Suhail, S.Pd.I",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "6",
+          "sesi": "I",
+          "nama_pengawas": "Fadhillah, S.Pd.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "6",
+          "sesi": "II",
+          "nama_pengawas": "Muhammad Hanif Fauzi, M.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "6",
+          "sesi": "III",
+          "nama_pengawas": "Fadillah Abidana, M.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMA",
+          "ruang": "6",
+          "sesi": "I",
+          "nama_pengawas": "Liyas Syarifudin, M.Pd.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMA",
+          "ruang": "6",
+          "sesi": "II",
+          "nama_pengawas": "Muhammad Fikri Al Anshory",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMA",
+          "ruang": "6",
+          "sesi": "I",
+          "nama_pengawas": "Hamzah Robbani, S.Sos, Lc., M.I.Kom., M.S.I.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMA",
+          "ruang": "6",
+          "sesi": "II",
+          "nama_pengawas": "Khairil Fahmi, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMA",
+          "ruang": "7",
+          "sesi": "I",
+          "nama_pengawas": "Fadillah Abidana, M.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMA",
+          "ruang": "7",
+          "sesi": "II",
+          "nama_pengawas": "Khairil Fahmi, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMA",
+          "ruang": "7",
+          "sesi": "I",
+          "nama_pengawas": "Hammad Iyad Faiji",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMA",
+          "ruang": "7",
+          "sesi": "II",
+          "nama_pengawas": "Ahmad Lujaenilma, S.Kom",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "7",
+          "sesi": "I",
+          "nama_pengawas": "Muhammad Suhail, S.Pd.I",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "7",
+          "sesi": "II",
+          "nama_pengawas": "Fadhillah, S.Pd.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "7",
+          "sesi": "III",
+          "nama_pengawas": "Muhammad Hanif Fauzi, M.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMA",
+          "ruang": "7",
+          "sesi": "I",
+          "nama_pengawas": "Fadillah Abidana, M.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMA",
+          "ruang": "7",
+          "sesi": "II",
+          "nama_pengawas": "Liyas Syarifudin, M.Pd.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMA",
+          "ruang": "7",
+          "sesi": "I",
+          "nama_pengawas": "Muhammad Hanif Fauzi, M.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMA",
+          "ruang": "7",
+          "sesi": "II",
+          "nama_pengawas": "Hamzah Robbani, S.Sos, Lc., M.I.Kom., M.S.I.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMA",
+          "ruang": "8",
+          "sesi": "I",
+          "nama_pengawas": "Muhammad Suhail, S.Pd.I",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMA",
+          "ruang": "8",
+          "sesi": "II",
+          "nama_pengawas": "Fadillah Abidana, M.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMA",
+          "ruang": "8",
+          "sesi": "I",
+          "nama_pengawas": "Khairil Fahmi, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMA",
+          "ruang": "8",
+          "sesi": "II",
+          "nama_pengawas": "Hammad Iyad Faiji",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "8",
+          "sesi": "I",
+          "nama_pengawas": "Ahmad Lujaenilma, S.Kom",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "8",
+          "sesi": "II",
+          "nama_pengawas": "Muhammad Suhail, S.Pd.I",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "8",
+          "sesi": "III",
+          "nama_pengawas": "Fadhillah, S.Pd.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMA",
+          "ruang": "8",
+          "sesi": "I",
+          "nama_pengawas": "Sadam Hamzah, S.H.I",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMA",
+          "ruang": "8",
+          "sesi": "II",
+          "nama_pengawas": "Fadillah Abidana, M.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMA",
+          "ruang": "8",
+          "sesi": "I",
+          "nama_pengawas": "Liyas Syarifudin, M.Pd.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMA",
+          "ruang": "8",
+          "sesi": "II",
+          "nama_pengawas": "Muhammad Hanif Fauzi, M.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMA",
+          "ruang": "9",
+          "sesi": "I",
+          "nama_pengawas": "Ahmad Hasan Munjaji",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMA",
+          "ruang": "9",
+          "sesi": "II",
+          "nama_pengawas": "Muhammad Suhail, S.Pd.I",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMA",
+          "ruang": "9",
+          "sesi": "I",
+          "nama_pengawas": "Fadhillah, S.Pd.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMA",
+          "ruang": "9",
+          "sesi": "II",
+          "nama_pengawas": "Khairil Fahmi, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "9",
+          "sesi": "I",
+          "nama_pengawas": "Fadillah Abidana, M.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "9",
+          "sesi": "II",
+          "nama_pengawas": "Ahmad Lujaenilma, S.Kom",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "9",
+          "sesi": "III",
+          "nama_pengawas": "Muhammad Suhail, S.Pd.I",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMA",
+          "ruang": "9",
+          "sesi": "I",
+          "nama_pengawas": "Muhammad Hanif Fauzi, M.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMA",
+          "ruang": "9",
+          "sesi": "II",
+          "nama_pengawas": "Sadam Hamzah, S.H.I",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMA",
+          "ruang": "9",
+          "sesi": "I",
+          "nama_pengawas": "Ahmad Lujaenilma, S.Kom",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMA",
+          "ruang": "9",
+          "sesi": "II",
+          "nama_pengawas": "Liyas Syarifudin, M.Pd.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMA",
+          "ruang": "10",
+          "sesi": "I",
+          "nama_pengawas": "Ade Ihsan Firdaus",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMA",
+          "ruang": "10",
+          "sesi": "II",
+          "nama_pengawas": "Ahmad Hasan Munjaji",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMA",
+          "ruang": "10",
+          "sesi": "I",
+          "nama_pengawas": "Muhammad Suhail, S.Pd.I",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMA",
+          "ruang": "10",
+          "sesi": "II",
+          "nama_pengawas": "Fadhillah, S.Pd.",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "10",
+          "sesi": "I",
+          "nama_pengawas": "Muhammad Hanif Fauzi, M.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "10",
+          "sesi": "II",
+          "nama_pengawas": "Fadillah Abidana, M.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMA",
+          "ruang": "10",
+          "sesi": "III",
+          "nama_pengawas": "Ahmad Lujaenilma, S.Kom",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMA",
+          "ruang": "10",
+          "sesi": "I",
+          "nama_pengawas": "Muhammad Fikri Al Anshory",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMA",
+          "ruang": "10",
+          "sesi": "II",
+          "nama_pengawas": "Muhammad Hanif Fauzi, M.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMA",
+          "ruang": "10",
+          "sesi": "I",
+          "nama_pengawas": "Khairil Fahmi, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMA",
+          "ruang": "10",
+          "sesi": "II",
+          "nama_pengawas": "Ahmad Lujaenilma, S.Kom",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "11",
+          "sesi": "I",
+          "nama_pengawas": "Nazwa Yunita",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "11",
+          "sesi": "II",
+          "nama_pengawas": "Siti Mutmainah",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "11",
+          "sesi": "I",
+          "nama_pengawas": "Aini Syifa, S.S",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "11",
+          "sesi": "II",
+          "nama_pengawas": "Dea Amanda Putri",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "11",
+          "sesi": "I",
+          "nama_pengawas": "Nur Azizah, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "11",
+          "sesi": "II",
+          "nama_pengawas": "Siti Halimah, S.Si, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "11",
+          "sesi": "III",
+          "nama_pengawas": "Siska Yunita Dewi, S.E",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "11",
+          "sesi": "I",
+          "nama_pengawas": "Anisa Siti Nabilah, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "11",
+          "sesi": "II",
+          "nama_pengawas": null,
+          "status_penugasan": "kosong_di_pdf",
+          "catatan_sumber": "Sel Kamis sesi II kosong pada tabel sumber; tidak diisi."
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "11",
+          "sesi": "I",
+          "nama_pengawas": "Hilda Maulida",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "11",
+          "sesi": "II",
+          "nama_pengawas": "Naila Hidayatul Uzma",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "12",
+          "sesi": "I",
+          "nama_pengawas": "Nur Azizah, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "12",
+          "sesi": "II",
+          "nama_pengawas": "Nazwa Yunita",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "12",
+          "sesi": "I",
+          "nama_pengawas": "Syafon Oktavia Rahma",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "12",
+          "sesi": "II",
+          "nama_pengawas": "Aini Syifa, S.S",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "12",
+          "sesi": "I",
+          "nama_pengawas": "Siti Fatimah Zahra",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "12",
+          "sesi": "II",
+          "nama_pengawas": "Nur Azizah, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "12",
+          "sesi": "III",
+          "nama_pengawas": "Siti Halimah, S.Si, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "12",
+          "sesi": "I",
+          "nama_pengawas": "Ermitha Zahra Fauziah",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "12",
+          "sesi": "II",
+          "nama_pengawas": null,
+          "status_penugasan": "kosong_di_pdf",
+          "catatan_sumber": "Sel Kamis sesi II kosong pada tabel sumber; tidak diisi."
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "12",
+          "sesi": "I",
+          "nama_pengawas": "Anisa Siti Nabilah, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "12",
+          "sesi": "II",
+          "nama_pengawas": "Hilda Maulida",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "13",
+          "sesi": "I",
+          "nama_pengawas": "A. Sukanta, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "13",
+          "sesi": "II",
+          "nama_pengawas": "Nur Azizah, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "13",
+          "sesi": "I",
+          "nama_pengawas": "Nazwa Yunita",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "13",
+          "sesi": "II",
+          "nama_pengawas": "Syafon Oktavia Rahma",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "13",
+          "sesi": "I",
+          "nama_pengawas": "Didah Rosidah, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "13",
+          "sesi": "II",
+          "nama_pengawas": "Siti Fatimah Zahra",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "13",
+          "sesi": "III",
+          "nama_pengawas": "Nur Azizah, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "13",
+          "sesi": "I",
+          "nama_pengawas": "Aini Syifa, S.S",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "13",
+          "sesi": "II",
+          "nama_pengawas": null,
+          "status_penugasan": "kosong_di_pdf",
+          "catatan_sumber": "Sel Kamis sesi II kosong pada tabel sumber; tidak diisi."
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "13",
+          "sesi": "I",
+          "nama_pengawas": "Ilmi Miftahul Jannah, S.E",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "13",
+          "sesi": "II",
+          "nama_pengawas": "Anisa Siti Nabilah, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "14",
+          "sesi": "I",
+          "nama_pengawas": "Toni, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "14",
+          "sesi": "II",
+          "nama_pengawas": "A. Sukanta, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "14",
+          "sesi": "I",
+          "nama_pengawas": "Siti Halimah, S.Si, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "14",
+          "sesi": "II",
+          "nama_pengawas": "Nazwa Yunita",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "14",
+          "sesi": "I",
+          "nama_pengawas": "Syafon Oktavia Rahma",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "14",
+          "sesi": "II",
+          "nama_pengawas": "Didah Rosidah, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "14",
+          "sesi": "III",
+          "nama_pengawas": "Siti Fatimah Zahra",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "14",
+          "sesi": "I",
+          "nama_pengawas": "Siska Yunita Dewi, S.E",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "14",
+          "sesi": "II",
+          "nama_pengawas": null,
+          "status_penugasan": "kosong_di_pdf",
+          "catatan_sumber": "Sel Kamis sesi II kosong pada tabel sumber; tidak diisi."
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "14",
+          "sesi": "I",
+          "nama_pengawas": "Aini Syifa, S.S",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "14",
+          "sesi": "II",
+          "nama_pengawas": "Ilmi Miftahul Jannah, S.E",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "15",
+          "sesi": "I",
+          "nama_pengawas": "Siska Yunita Dewi, S.E",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "15",
+          "sesi": "II",
+          "nama_pengawas": "Toni, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "15",
+          "sesi": "I",
+          "nama_pengawas": "Aulia Sabila Mufida",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "15",
+          "sesi": "II",
+          "nama_pengawas": "Siti Halimah, S.Si, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "15",
+          "sesi": "I",
+          "nama_pengawas": "Dea Amanda Putri",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "15",
+          "sesi": "II",
+          "nama_pengawas": "Syafon Oktavia Rahma",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "15",
+          "sesi": "III",
+          "nama_pengawas": "Didah Rosidah, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "15",
+          "sesi": "I",
+          "nama_pengawas": "Nazwa Yunita",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "15",
+          "sesi": "II",
+          "nama_pengawas": null,
+          "status_penugasan": "kosong_di_pdf",
+          "catatan_sumber": "Sel Kamis sesi II kosong pada tabel sumber; tidak diisi."
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "15",
+          "sesi": "I",
+          "nama_pengawas": "Siti Fatimah Zahra",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "15",
+          "sesi": "II",
+          "nama_pengawas": "Aini Syifa, S.S",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "16",
+          "sesi": "I",
+          "nama_pengawas": "Azka Anisa Ma'rifa",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "16",
+          "sesi": "II",
+          "nama_pengawas": "Siska Yunita Dewi, S.E",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "16",
+          "sesi": "I",
+          "nama_pengawas": "A. Sukanta, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "16",
+          "sesi": "II",
+          "nama_pengawas": "Aulia Sabila Mufida",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "16",
+          "sesi": "I",
+          "nama_pengawas": "Ilmi Miftahul Jannah, S.E",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "16",
+          "sesi": "II",
+          "nama_pengawas": "Dea Amanda Putri",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "16",
+          "sesi": "III",
+          "nama_pengawas": "Syafon Oktavia Rahma",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "16",
+          "sesi": "I",
+          "nama_pengawas": "Toni, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "16",
+          "sesi": "II",
+          "nama_pengawas": null,
+          "status_penugasan": "kosong_di_pdf",
+          "catatan_sumber": "Sel Kamis sesi II kosong pada tabel sumber; tidak diisi."
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "16",
+          "sesi": "I",
+          "nama_pengawas": "A. Sukanta, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "16",
+          "sesi": "II",
+          "nama_pengawas": "Siti Fatimah Zahra",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "17",
+          "sesi": "I",
+          "nama_pengawas": "Annisa Putri Khayla",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "17",
+          "sesi": "II",
+          "nama_pengawas": "Azka Anisa Ma'rifa",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "17",
+          "sesi": "I",
+          "nama_pengawas": "Subhan, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "17",
+          "sesi": "II",
+          "nama_pengawas": "A. Sukanta, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "17",
+          "sesi": "I",
+          "nama_pengawas": "Siska Yunita Dewi, S.E",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "17",
+          "sesi": "II",
+          "nama_pengawas": "Ilmi Miftahul Jannah, S.E",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "17",
+          "sesi": "III",
+          "nama_pengawas": "Dea Amanda Putri",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "17",
+          "sesi": "I",
+          "nama_pengawas": "Aulia Sabila Mufida",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "17",
+          "sesi": "II",
+          "nama_pengawas": null,
+          "status_penugasan": "kosong_di_pdf",
+          "catatan_sumber": "Sel Kamis sesi II kosong pada tabel sumber; tidak diisi."
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "17",
+          "sesi": "I",
+          "nama_pengawas": "Toni, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "17",
+          "sesi": "II",
+          "nama_pengawas": "A. Sukanta, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "18",
+          "sesi": "I",
+          "nama_pengawas": "Siti Mutmainah",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "18",
+          "sesi": "II",
+          "nama_pengawas": "Annisa Putri Khayla",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "18",
+          "sesi": "I",
+          "nama_pengawas": "Dea Amanda Putri",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "18",
+          "sesi": "II",
+          "nama_pengawas": "Subhan, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "18",
+          "sesi": "I",
+          "nama_pengawas": "Siti Halimah, S.Si, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "18",
+          "sesi": "II",
+          "nama_pengawas": "Siska Yunita Dewi, S.E",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "18",
+          "sesi": "III",
+          "nama_pengawas": "Ilmi Miftahul Jannah, S.E",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "18",
+          "sesi": "I",
+          "nama_pengawas": "Syafon Oktavia Rahma",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "18",
+          "sesi": "II",
+          "nama_pengawas": null,
+          "status_penugasan": "kosong_di_pdf",
+          "catatan_sumber": "Sel Kamis sesi II kosong pada tabel sumber; tidak diisi."
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "18",
+          "sesi": "I",
+          "nama_pengawas": "Naila Hidayatul Uzma",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "18",
+          "sesi": "II",
+          "nama_pengawas": "Toni, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "19",
+          "sesi": "I",
+          "nama_pengawas": "Muhammad Fariz Ibrahim",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "19",
+          "sesi": "II",
+          "nama_pengawas": "Muhammad nurfadillah",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "19",
+          "sesi": "I",
+          "nama_pengawas": "Fahru roji malik, S.M",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "19",
+          "sesi": "II",
+          "nama_pengawas": "M. Irham Al-Baihaqi",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "19",
+          "sesi": "I",
+          "nama_pengawas": "Ahmad Fathurachman, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "19",
+          "sesi": "II",
+          "nama_pengawas": "Ahmad Fauzi Rahman",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "19",
+          "sesi": "III",
+          "nama_pengawas": "Almaas Jhoung Asri, S.Sos",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "19",
+          "sesi": "I",
+          "nama_pengawas": "Muhammad Zaki",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "19",
+          "sesi": "II",
+          "nama_pengawas": null,
+          "status_penugasan": "kosong_di_pdf",
+          "catatan_sumber": "Sel Kamis sesi II kosong pada tabel sumber; tidak diisi."
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "19",
+          "sesi": "I",
+          "nama_pengawas": "M. Irham Al-Baihaqi",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "19",
+          "sesi": "II",
+          "nama_pengawas": "Almaas Jhoung Asri, S.Sos",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "20",
+          "sesi": "I",
+          "nama_pengawas": "Ahmad Imanullah",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "20",
+          "sesi": "II",
+          "nama_pengawas": "Muhammad Fariz Ibrahim",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "20",
+          "sesi": "I",
+          "nama_pengawas": "Muhammad nurfadillah",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "20",
+          "sesi": "II",
+          "nama_pengawas": "Fahru roji malik, S.M",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "20",
+          "sesi": "I",
+          "nama_pengawas": "Asep Taruna Jaya",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "20",
+          "sesi": "II",
+          "nama_pengawas": "Ahmad Fathurachman, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "20",
+          "sesi": "III",
+          "nama_pengawas": "Ahmad Fauzi Rahman",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "20",
+          "sesi": "I",
+          "nama_pengawas": "Abdul Fattah Azzam",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "20",
+          "sesi": "II",
+          "nama_pengawas": null,
+          "status_penugasan": "kosong_di_pdf",
+          "catatan_sumber": "Sel Kamis sesi II kosong pada tabel sumber; tidak diisi."
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "20",
+          "sesi": "I",
+          "nama_pengawas": "Ade Ihsan Firdaus",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "20",
+          "sesi": "II",
+          "nama_pengawas": "M. Irham Al-Baihaqi",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "21",
+          "sesi": "I",
+          "nama_pengawas": "Muhammad Zaki",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "21",
+          "sesi": "II",
+          "nama_pengawas": "Ahmad Imanullah",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "21",
+          "sesi": "I",
+          "nama_pengawas": "Muhammad Fariz Ibrahim",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "21",
+          "sesi": "II",
+          "nama_pengawas": "Muhammad nurfadillah",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "21",
+          "sesi": "I",
+          "nama_pengawas": "Hammad Iyad Faiji",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "21",
+          "sesi": "II",
+          "nama_pengawas": "Asep Taruna Jaya",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "21",
+          "sesi": "III",
+          "nama_pengawas": "Ahmad Fathurachman, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "21",
+          "sesi": "I",
+          "nama_pengawas": "Fahru roji malik, S.M",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "21",
+          "sesi": "II",
+          "nama_pengawas": null,
+          "status_penugasan": "kosong_di_pdf",
+          "catatan_sumber": "Sel Kamis sesi II kosong pada tabel sumber; tidak diisi."
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "21",
+          "sesi": "I",
+          "nama_pengawas": "Fadhli muhamad Al-Baihaqi",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "21",
+          "sesi": "II",
+          "nama_pengawas": "Ade Ihsan Firdaus",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "22",
+          "sesi": "I",
+          "nama_pengawas": "Ahmad Fauzi Rahman",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "22",
+          "sesi": "II",
+          "nama_pengawas": "Muhammad Zaki",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "22",
+          "sesi": "I",
+          "nama_pengawas": "Abdul Fattah Azzam",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "22",
+          "sesi": "II",
+          "nama_pengawas": "Muhammad Fariz Ibrahim",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "22",
+          "sesi": "I",
+          "nama_pengawas": "Ahmad Hasan Munjaji",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "22",
+          "sesi": "II",
+          "nama_pengawas": "Hammad Iyad Faiji",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "22",
+          "sesi": "III",
+          "nama_pengawas": "Asep Taruna Jaya",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "22",
+          "sesi": "I",
+          "nama_pengawas": "Almaas Jhoung Asri, S.Sos",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "22",
+          "sesi": "II",
+          "nama_pengawas": null,
+          "status_penugasan": "kosong_di_pdf",
+          "catatan_sumber": "Sel Kamis sesi II kosong pada tabel sumber; tidak diisi."
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "22",
+          "sesi": "I",
+          "nama_pengawas": "Muhammad masyhur",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "22",
+          "sesi": "II",
+          "nama_pengawas": "Fadhli muhamad Al-Baihaqi",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "23",
+          "sesi": "I",
+          "nama_pengawas": "Dhaniel Saputra",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "23",
+          "sesi": "II",
+          "nama_pengawas": "Ahmad Fauzi Rahman",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "23",
+          "sesi": "I",
+          "nama_pengawas": "Muhammad Zaki",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "23",
+          "sesi": "II",
+          "nama_pengawas": "Abdul Fattah Azzam",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "23",
+          "sesi": "I",
+          "nama_pengawas": "Subhan, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "23",
+          "sesi": "II",
+          "nama_pengawas": "Ahmad Hasan Munjaji",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "23",
+          "sesi": "III",
+          "nama_pengawas": "Hammad Iyad Faiji",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "23",
+          "sesi": "I",
+          "nama_pengawas": "Asep Taruna Jaya",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "23",
+          "sesi": "II",
+          "nama_pengawas": null,
+          "status_penugasan": "kosong_di_pdf",
+          "catatan_sumber": "Sel Kamis sesi II kosong pada tabel sumber; tidak diisi."
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "23",
+          "sesi": "I",
+          "nama_pengawas": "Ahmad pahlevi",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "23",
+          "sesi": "II",
+          "nama_pengawas": "Muhammad masyhur",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "24",
+          "sesi": "I",
+          "nama_pengawas": "Muhammad Ihsan",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "24",
+          "sesi": "II",
+          "nama_pengawas": "Dhaniel Saputra",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "24",
+          "sesi": "I",
+          "nama_pengawas": "Ahmad Fauzi Rahman",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "24",
+          "sesi": "II",
+          "nama_pengawas": "Muhammad Zaki",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "24",
+          "sesi": "I",
+          "nama_pengawas": "Abdul Fattah Azzam",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "24",
+          "sesi": "II",
+          "nama_pengawas": "Subhan, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "24",
+          "sesi": "III",
+          "nama_pengawas": "Ahmad Hasan Munjaji",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "24",
+          "sesi": "I",
+          "nama_pengawas": "Dhaniel Saputra",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "24",
+          "sesi": "II",
+          "nama_pengawas": null,
+          "status_penugasan": "kosong_di_pdf",
+          "catatan_sumber": "Sel Kamis sesi II kosong pada tabel sumber; tidak diisi."
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "24",
+          "sesi": "I",
+          "nama_pengawas": "Hammad Iyad Faiji",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "24",
+          "sesi": "II",
+          "nama_pengawas": "Ahmad pahlevi",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "25",
+          "sesi": "I",
+          "nama_pengawas": "Fadhli muhamad Al-Baihaqi",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "25",
+          "sesi": "II",
+          "nama_pengawas": "Muhammad Ihsan",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "25",
+          "sesi": "I",
+          "nama_pengawas": "Muhammad masyhur",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "25",
+          "sesi": "II",
+          "nama_pengawas": "Ahmad Fauzi Rahman",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "25",
+          "sesi": "I",
+          "nama_pengawas": "Almaas Jhoung Asri, S.Sos",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "25",
+          "sesi": "II",
+          "nama_pengawas": "Abdul Fattah Azzam",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "25",
+          "sesi": "III",
+          "nama_pengawas": "Subhan, S.Pd",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "25",
+          "sesi": "I",
+          "nama_pengawas": "Ahmad Hasan Munjaji",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "25",
+          "sesi": "II",
+          "nama_pengawas": null,
+          "status_penugasan": "kosong_di_pdf",
+          "catatan_sumber": "Sel Kamis sesi II kosong pada tabel sumber; tidak diisi."
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "25",
+          "sesi": "I",
+          "nama_pengawas": "Muhammad Fikri Al Anshory",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "25",
+          "sesi": "II",
+          "nama_pengawas": "Hammad Iyad Faiji",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "26",
+          "sesi": "I",
+          "nama_pengawas": "Muhammad nurfadillah",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "SMP",
+          "ruang": "26",
+          "sesi": "II",
+          "nama_pengawas": "Fadhli muhamad Al-Baihaqi",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "26",
+          "sesi": "I",
+          "nama_pengawas": "M. Irham Al-Baihaqi",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "SMP",
+          "ruang": "26",
+          "sesi": "II",
+          "nama_pengawas": "Muhammad masyhur",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "26",
+          "sesi": "I",
+          "nama_pengawas": "Ahmad Fauzi Rahman",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "26",
+          "sesi": "II",
+          "nama_pengawas": "Almaas Jhoung Asri, S.Sos",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "SMP",
+          "ruang": "26",
+          "sesi": "III",
+          "nama_pengawas": "Abdul Fattah Azzam",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "26",
+          "sesi": "I",
+          "nama_pengawas": "M. Irham Al-Baihaqi",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "SMP",
+          "ruang": "26",
+          "sesi": "II",
+          "nama_pengawas": null,
+          "status_penugasan": "kosong_di_pdf",
+          "catatan_sumber": "Sel Kamis sesi II kosong pada tabel sumber; tidak diisi."
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "26",
+          "sesi": "I",
+          "nama_pengawas": "Almaas Jhoung Asri, S.Sos",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        },
+        {
+          "tanggal": "2026-12-04",
+          "hari": "Jumat",
+          "unit": "SMP",
+          "ruang": "26",
+          "sesi": "II",
+          "nama_pengawas": "Muhammad Fikri Al Anshory",
+          "status_penugasan": "terjadwal",
+          "catatan_sumber": null
+        }
+      ]
+    },
+    "mapel_unggulan_full_day": {
+      "judul_sumber": "Jadwal Pengawas Asesmen Sumatif Akhir Semester Ganjil 2026-2027 Mata Pelajaran Unggulan Siswa SMA Islam Al-Ghozali Full Day School",
+      "rentang_tanggal": [
+        "2026-11-30",
+        "2026-12-03"
+      ],
+      "penugasan": [
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "Mapel Unggulan Full Day",
+          "kelas_ruang": "XI",
+          "sesi": "I",
+          "nama_pengawas": "Fadhilah, S.Pd"
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "Mapel Unggulan Full Day",
+          "kelas_ruang": "XI",
+          "sesi": "I",
+          "nama_pengawas": "Rizki Karomah, S.Si"
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "Mapel Unggulan Full Day",
+          "kelas_ruang": "XI",
+          "sesi": "I",
+          "nama_pengawas": "Khairil Fahmi, S.Pd"
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "Mapel Unggulan Full Day",
+          "kelas_ruang": "XI",
+          "sesi": "I",
+          "nama_pengawas": "Hj. Barirotul Choiriyah, S.E.I"
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "Mapel Unggulan Full Day",
+          "kelas_ruang": "XII",
+          "sesi": "I",
+          "nama_pengawas": "Ahdini Rahmatillah, S.Sos"
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "Mapel Unggulan Full Day",
+          "kelas_ruang": "XII",
+          "sesi": "I",
+          "nama_pengawas": "Ilmi Miftahul Jannah, S.E"
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "Mapel Unggulan Full Day",
+          "kelas_ruang": "XII",
+          "sesi": "I",
+          "nama_pengawas": "Nailul Kunni Furoida, S.Gz"
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "Mapel Unggulan Full Day",
+          "kelas_ruang": "XII",
+          "sesi": "I",
+          "nama_pengawas": "Doni Subiyanto, S.E"
+        },
+        {
+          "tanggal": "2026-11-30",
+          "hari": "Senin",
+          "unit": "Mapel Unggulan Full Day",
+          "kelas_ruang": "XIII",
+          "sesi": "I",
+          "nama_pengawas": "Isnan Afrizal Hafidz"
+        },
+        {
+          "tanggal": "2026-12-01",
+          "hari": "Selasa",
+          "unit": "Mapel Unggulan Full Day",
+          "kelas_ruang": "XIII",
+          "sesi": "I",
+          "nama_pengawas": "Ade Ihsan Firdaus"
+        },
+        {
+          "tanggal": "2026-12-02",
+          "hari": "Rabu",
+          "unit": "Mapel Unggulan Full Day",
+          "kelas_ruang": "XIII",
+          "sesi": "I",
+          "nama_pengawas": "Liyas Syarifuddin, M.Pd"
+        },
+        {
+          "tanggal": "2026-12-03",
+          "hari": "Kamis",
+          "unit": "Mapel Unggulan Full Day",
+          "kelas_ruang": "XIII",
+          "sesi": "I",
+          "nama_pengawas": "Ahmad Lujaenilma, S.Kom"
+        }
+      ]
+    }
+  },
+  "tata_tertib": [
+    {
+      "id": 1,
+      "teks": "Pengawas wajib hadir di sekolah 30 menit sebelum ujian dimulai.",
+      "wajib": true
+    },
+    {
+      "id": 2,
+      "teks": "Pengawas wajib memakai ID card pengawas dari panitia asesmen sumatif.",
+      "wajib": true
+    },
+    {
+      "id": 3,
+      "teks": "Melapor kepada koordinator asesmen untuk mendapatkan arahan dan kelengkapan tugas.",
+      "wajib": true
+    },
+    {
+      "id": 4,
+      "teks": "Mengambil perangkat ujian (soal, lembar jawaban, daftar hadir, berita acara) dari ruang panitia.",
+      "wajib": true
+    },
+    {
+      "id": 5,
+      "teks": "Memastikan ruangan ujian sudah dalam kondisi siap (meja, kursi, dan papan tulis bersih, serta alat tulis mencukupi).",
+      "wajib": true
+    },
+    {
+      "id": 6,
+      "teks": "Melakukan pemeriksaan terhadap peserta ujian, memastikan tidak ada barang terlarang seperti catatan, alat komunikasi, atau alat elektronik yang tidak diperbolehkan.",
+      "wajib": true
+    },
+    {
+      "id": 7,
+      "teks": "Memberikan pengarahan singkat kepada peserta mengenai aturan asesmen sebelum ujian dimulai.",
+      "wajib": true
+    },
+    {
+      "id": 8,
+      "teks": "Pengawas wajib berada di dalam ruangan selama asesmen berlangsung.",
+      "wajib": true
+    },
+    {
+      "id": 9,
+      "teks": "Pengawas wajib memastikan peserta mengerjakan ujian dengan jujur dan tertib.",
+      "wajib": true
+    },
+    {
+      "id": 10,
+      "teks": "Pengawas wajib menegur peserta yang melanggar tata tertib secara santun dan tegas.",
+      "wajib": true
+    },
+    {
+      "id": 11,
+      "teks": "Menjaga suasana ruangan tetap kondusif dan tenang selama asesmen berlangsung.",
+      "wajib": true
+    },
+    {
+      "id": 12,
+      "teks": "Memastikan tidak ada komunikasi antar peserta ujian.",
+      "wajib": true
+    },
+    {
+      "id": 13,
+      "teks": "Setelah waktu ujian berakhir, pengawas wajib memastikan semua lembar jawaban dan soal telah terkumpul.",
+      "wajib": true
+    },
+    {
+      "id": 14,
+      "teks": "Melakukan pengecekan ulang jumlah berkas (lembar jawaban, soal, dan lainnya) sesuai jumlah peserta yang hadir.",
+      "wajib": true
+    },
+    {
+      "id": 15,
+      "teks": "Mengisi berita acara ujian dengan lengkap, mencatat semua kejadian khusus (jika ada) selama asesmen berlangsung.",
+      "wajib": true
+    },
+    {
+      "id": 16,
+      "teks": "Menyerahkan seluruh dokumen dan laporan kepada panitia asesmen.",
+      "wajib": true
+    },
+    {
+      "id": 17,
+      "teks": "Pengawas wajib mengembalikan ID card pengawas setelah ujian selesai.",
+      "wajib": true
+    },
+    {
+      "id": 18,
+      "teks": "Pengawas ujian tidak diperkenankan memberikan jawaban dalam bentuk apapun kecuali untuk memberikan arahan yang diperlukan.",
+      "wajib": true
+    },
+    {
+      "id": 19,
+      "teks": "Pengawas ujian tidak diperkenankan meninggalkan ruangan tanpa seizin panitia atau tanpa pengganti.",
+      "wajib": true
+    },
+    {
+      "id": 20,
+      "teks": "Pengawas wajib menjaga inventaris ujian dengan sebaik-baiknya.",
+      "wajib": true
+    }
+  ],
+  "data_operasional": {
+    "presensi": [],
+    "berita_acara": [],
+    "checklist_tata_tertib": [],
+    "catatan_koreksi_jadwal": []
+  },
+  "panduan_impor": {
+    "encoding": "UTF-8",
+    "mode": "replace_or_merge_by_id",
+    "catatan": [
+      "Data presensi, berita acara, dan checklist sengaja kosong untuk diisi melalui aplikasi.",
+      "Slot SMP pada Kamis sesi II dibiarkan null karena kolom tersebut kosong pada tabel PDF sumber.",
+      "Nama pengawas dipertahankan sesuai teks yang terbaca pada PDF; lakukan verifikasi ejaan sebelum dipakai sebagai dokumen resmi."
+    ]
+  }
+}
